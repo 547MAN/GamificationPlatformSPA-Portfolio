@@ -379,7 +379,8 @@ const AdminImagesPage = () => {
         </p>
       </div>
 
-      <FlashMessage />
+      {/* A newer message replaces the one passed from the previous page. */}
+      {!successMessage && !errorMessage && <FlashMessage />}
 
       {successMessage && (
         <Alert ref={successRef} tabIndex={-1} variant="success" role="status">

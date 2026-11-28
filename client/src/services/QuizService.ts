@@ -75,12 +75,22 @@ const getChallengeHistory = async (
   return response.json() as Promise<QuizAttemptHistory[]>
 }
 
+const hasUnfinishedAttempt = async (challengeId: number): Promise<boolean> => {
+  const response = await apiFetch(
+    `/api/quiz/challenges/${challengeId}/unfinished`
+  )
+
+  const result = (await response.json()) as { hasUnfinishedAttempt: boolean }
+  return result.hasUnfinishedAttempt
+}
+
 const QuizService = {
   startQuiz,
   submitQuiz,
   exitQuiz,
   getAttemptResult,
   getChallengeHistory,
+  hasUnfinishedAttempt,
 }
 
 export default QuizService

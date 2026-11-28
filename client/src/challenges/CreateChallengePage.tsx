@@ -110,7 +110,9 @@ const CreateChallengePage = () => {
         queryKey: ['my-challenges'],
       })
 
-      navigate(`/challenges/${challenge.challengeId}`)
+      navigate(`/challenges/${challenge.challengeId}`, {
+        state: { successMessage: 'Challenge created successfully.' },
+      })
     },
     onError: (error: Error) => {
       setErrorMessage(error.message)

@@ -15,6 +15,7 @@ import QuizService from '../services/QuizService'
 import QuestionOverview from '../questions/QuestionOverview'
 import { withReturnUrl } from '../shared/returnUrl'
 import FlashMessage from '../shared/FlashMessage'
+import PageMessage, { type PageMessageState } from '../shared/PageMessage'
 import './ChallengeDetailsPage.css'
 import usePageTitle from '../shared/usePageTitle'
 import { getImageUrl } from '../shared/imageUrl'
@@ -29,6 +30,8 @@ const ChallengeDetailsPage = () => {
   const { id } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const fromMyChallenges = searchParams.get('fromMyChallenges') === 'true'
+  // Pages opened from here keep "Back to My Challenges" when the user came from there.
+  const originQuery = fromMyChallenges ? '?fromMyChallenges=true' : ''
   const { user } = useAuth()
   const queryClient = useQueryClient()
   const location = useLocation()
@@ -40,8 +43,7 @@ const ChallengeDetailsPage = () => {
     else next.set('showQuestions', 'true')
     setSearchParams(next, { replace: true })
   }
-  const [managementError, setManagementError] = useState<string | null>(null)
-  const [managementSuccess, setManagementSuccess] = useState<string | null>(null)
+  const [pageMessage, setPageMessage] = useState<PageMessageState>(null)
 
   const challengeId = Number(id)
   const validId = Number.isInteger(challengeId) && challengeId > 0
@@ -95,8 +97,15 @@ const ChallengeDetailsPage = () => {
     retry: false,
   })
 
+  const { data: hasUnfinishedAttempt = false } = useQuery({
+    queryKey: ['quiz-unfinished', challengeId, user?.userId],
+    queryFn: () => QuizService.hasUnfinishedAttempt(challengeId),
+    enabled: validId && user != null,
+    retry: false,
+  })
+
   const managementMutation = useMutation({
-    mutationFn: async (action: ManagementAction) => {
+    mutationFn: async ({ action }: { action: ManagementAction; successMessage: string }) => {
       switch (action) {
         case 'publish':
           await ChallengeService.publishChallenge(challengeId)
@@ -108,17 +117,9 @@ const ChallengeDetailsPage = () => {
           await ChallengeService.changeType(challengeId)
           break
       }
-
-      return action
     },
-    onSuccess: async (action) => {
-      const messages: Record<ManagementAction, string> = {
-        publish: 'Challenge published successfully.',
-        unpublish: 'Challenge unpublished successfully.',
-        changeType: 'Challenge type changed successfully.',
-      }
-
-      setManagementSuccess(messages[action])
+    onSuccess: async (_result, { successMessage }) => {
+      setPageMessage({ variant: 'success', text: successMessage })
 
       await Promise.all([
         queryClient.invalidateQueries({
@@ -133,16 +134,23 @@ const ChallengeDetailsPage = () => {
       ])
     },
     onError: (mutationError: Error) => {
-      setManagementError(mutationError.message)
+      setPageMessage({ variant: 'danger', text: mutationError.message })
     },
   })
 
   const handleManagementAction = (action: ManagementAction) => {
     if (!challenge || managementMutation.isPending) return
 
-    setManagementError(null)
-    setManagementSuccess(null)
-    managementMutation.mutate(action)
+    // Same messages as Subapp 1.
+    const successMessages: Record<ManagementAction, string> = {
+      publish: 'Challenge published successfully.',
+      unpublish: 'Challenge unpublished successfully.',
+      changeType: challenge.isCore
+        ? 'Challenge type changed to Community.'
+        : 'Challenge type changed to Core.',
+    }
+
+    managementMutation.mutate({ action, successMessage: successMessages[action] })
   }
 
   if (!validId) {
@@ -190,12 +198,8 @@ const ChallengeDetailsPage = () => {
   return (
     <>
       <Container className="challenge-details-page">
-        <FlashMessage />
-        {managementSuccess && (
-          <Alert variant="success" role="status">
-            {managementSuccess}
-          </Alert>
-        )}
+        {/* A newer message replaces the one passed from the previous page. */}
+        {pageMessage ? <PageMessage message={pageMessage} /> : <FlashMessage />}
 
         <Link to={fromMyChallenges ? '/my-challenges' : '/challenges'} className="challenge-details-back">
           <span aria-hidden="true">←</span> {fromMyChallenges ? 'Back to My Challenges' : 'Back to Challenges'}
@@ -282,6 +286,13 @@ const ChallengeDetailsPage = () => {
               )}
             </div>
 
+            {user && canTakeChallenge && hasUnfinishedAttempt && (
+              <div className="challenge-details-notice">
+                You have an unfinished attempt.
+                {challenge.timeLimitMinutes != null && ' The timer is still running.'}
+              </div>
+            )}
+
             {!challenge.isPublished && canManage && hasQuestions && (
               <div className="challenge-details-notice">
                 <strong>Unpublished Challenge</strong>
@@ -301,12 +312,14 @@ const ChallengeDetailsPage = () => {
             <div className="challenge-details-actions">
               {user && canTakeChallenge && (
                 <Link
-                  to={`/quiz/${challenge.challengeId}`}
+                  to={`/quiz/${challenge.challengeId}${originQuery}`}
                   className="btn btn-primary featured-challenge-button"
                 >
-                  {history.length > 0
-                    ? 'Take Challenge Again'
-                    : 'Start Challenge'}
+                  {hasUnfinishedAttempt
+                    ? 'Continue Challenge'
+                    : history.length > 0
+                      ? 'Take Challenge Again'
+                      : 'Start Challenge'}
                 </Link>
               )}
 
@@ -394,7 +407,7 @@ const ChallengeDetailsPage = () => {
 
                 {challenge.isPublished ? (
                   <Button
-                    variant="outline-danger"
+                    variant="outline-secondary"
                     disabled={managementMutation.isPending}
                     onClick={() => handleManagementAction('unpublish')}
                   >
@@ -403,7 +416,7 @@ const ChallengeDetailsPage = () => {
                 ) : (
                   <Button
                     variant="success"
-                    disabled={managementMutation.isPending || !hasQuestions}
+                    disabled={managementMutation.isPending}
                     onClick={() => handleManagementAction('publish')}
                   >
                     Publish
@@ -411,12 +424,6 @@ const ChallengeDetailsPage = () => {
                 )}
               </div>
             </div>
-
-            {managementError && (
-              <Alert variant="danger" role="alert">
-                {managementError}
-              </Alert>
-            )}
 
             <div className="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
               <Button
@@ -507,7 +514,7 @@ const ChallengeDetailsPage = () => {
 
                         <td>
                           <Link
-                            to={`/quiz/attempts/${attempt.challengeAttemptId}`}
+                            to={`/quiz/attempts/${attempt.challengeAttemptId}${originQuery}`}
                           >
                             Attempt {attempt.attemptNumber}
                           </Link>

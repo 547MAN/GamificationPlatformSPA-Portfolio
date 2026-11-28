@@ -99,10 +99,11 @@
   display: inline-flex;
   align-items: center;
   padding: 7px 13px;
-  border: 1px solid rgba(255, 204, 108, 0.55);
+  /* Same grey as the Draft status badge. */
+  border: 1px solid rgba(148, 163, 184, 0.4);
   border-radius: 7px;
-  background: rgba(175, 121, 28, 0.2);
-  color: #ffe2a0;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.8px;
@@ -189,16 +190,6 @@
   margin: 0 0 24px;
   font-size: 1.5rem;
   font-weight: 750;
-}
-.challenge-details-page .challenge-management-status-published {
-  background-color: #123d2a;
-  border: 1px solid #216b4b;
-  color: #55d69b;
-}
-.challenge-details-page .challenge-management-status-draft {
-  background-color: #493c19;
-  border: 1px solid #806523;
-  color: #ffcf70;
 }
 /* Small status badges must not inherit the large hero badge padding. */
 .challenge-details-page .challenge-details-panel .featured-badge.challenge-table-badge {

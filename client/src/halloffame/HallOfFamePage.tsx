@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import HallOfFameService from '../services/HallOfFameService'
 import './HallOfFamePage.css'
 import usePageTitle from '../shared/usePageTitle'
+import BackLink from '../shared/BackLink'
 
 const HallOfFamePage = () => {
   usePageTitle('Hall of Fame')
@@ -82,12 +83,10 @@ const HallOfFamePage = () => {
         </div>
       )}
 
-      <Link
-        to="/challenges"
+      <BackLink
+        fallback="/challenges"
         className="btn btn-outline-primary hall-of-fame-back-button mt-4"
-      >
-        Back to Challenges
-      </Link>
+      />
     </Container>
   )
 }

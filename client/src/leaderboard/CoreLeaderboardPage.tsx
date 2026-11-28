@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import LeaderboardService from '../services/LeaderboardService'
 import './ChallengeLeaderboardPage.css'
 import usePageTitle from '../shared/usePageTitle'
+import BackLink from '../shared/BackLink'
 
 const formatTotalTime = (totalSeconds: number) => {
   const hours = Math.floor(totalSeconds / 3600)
@@ -138,12 +139,10 @@ const CoreLeaderboardPage = () => {
         </Alert>
       )}
 
-      <Link
-        to="/challenges"
+      <BackLink
+        fallback="/challenges"
         className="btn btn-outline-primary leaderboard-back-button mt-4"
-      >
-        Back to Challenges
-      </Link>
+      />
     </Container>
   )
 }

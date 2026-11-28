@@ -92,8 +92,8 @@
   font-size: 1.15rem;
 }
 
-.leaderboard-table tbody td.leaderboard-username {
-  color: #b8c8ff;
+/* Names keep the table text colour, since they are not links. */
+.leaderboard-username {
   font-weight: 600;
 }
 

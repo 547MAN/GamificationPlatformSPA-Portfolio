@@ -40,6 +40,8 @@ const LoginForm = ({
       await login({ usernameOrEmail, password })
       onSuccess()
     } catch (err) {
+      // Clear the password after a failed login, as in Subapp 1.
+      setPassword('')
       setError(
         err instanceof Error ? err.message : 'Login failed.'
       )

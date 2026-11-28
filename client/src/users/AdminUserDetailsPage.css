@@ -61,11 +61,6 @@
   --bs-btn-border-color: #91efc4;
 }
 
-.admin-user-details .btn-outline-secondary {
-  --bs-btn-color: #d1d9ee;
-  --bs-btn-border-color: #91a5df;
-}
-
 /* Challenge status badges */
 .admin-user-details .challenge-management-status {
   display: inline-block;

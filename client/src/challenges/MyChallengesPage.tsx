@@ -12,6 +12,8 @@ import { useAuth } from '../auth/AuthContext'
 import ChallengeService from '../services/ChallengeService'
 import './MyChallengesPage.css'
 import usePageTitle from '../shared/usePageTitle'
+import FlashMessage from '../shared/FlashMessage'
+import PageMessage, { type PageMessageState } from '../shared/PageMessage'
 
 type ChallengeAction =
   | 'publish'
@@ -21,13 +23,14 @@ type ChallengeAction =
 interface ActionRequest {
   id: number
   action: ChallengeAction
+  successMessage: string
 }
 
 const MyChallengesPage = () => {
   usePageTitle('My Challenges')
   const queryClient = useQueryClient()
   const { user } = useAuth()
-  const [actionError, setActionError] = useState<string | null>(null)
+  const [pageMessage, setPageMessage] = useState<PageMessageState>(null)
 
   const isAdmin = user?.roles.includes('Admin') ?? false
 
@@ -52,7 +55,9 @@ const MyChallengesPage = () => {
           return ChallengeService.changeType(id)
       }
     },
-    onSuccess: async () => {
+    onSuccess: async (_result, { successMessage }) => {
+      setPageMessage({ variant: 'success', text: successMessage })
+
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['my-challenges'] }),
         queryClient.invalidateQueries({ queryKey: ['challenges'] }),
@@ -60,13 +65,21 @@ const MyChallengesPage = () => {
       ])
     },
     onError: (error: Error) => {
-      setActionError(error.message)
+      setPageMessage({ variant: 'danger', text: error.message })
     },
   })
 
-  const handleAction = (id: number, action: ChallengeAction) => {
-    setActionError(null)
-    actionMutation.mutate({ id, action })
+  // Same messages as Subapp 1.
+  const handleAction = (id: number, action: ChallengeAction, isCore: boolean) => {
+    const successMessages: Record<ChallengeAction, string> = {
+      publish: 'Challenge published successfully.',
+      unpublish: 'Challenge unpublished successfully.',
+      'change-type': isCore
+        ? 'Challenge type changed to Community.'
+        : 'Challenge type changed to Core.',
+    }
+
+    actionMutation.mutate({ id, action, successMessage: successMessages[action] })
   }
 
   if (isPending) {
@@ -98,15 +111,8 @@ const MyChallengesPage = () => {
         </p>
       </div>
 
-      {actionError && (
-        <Alert
-          variant="danger"
-          dismissible
-          onClose={() => setActionError(null)}
-        >
-          {actionError}
-        </Alert>
-      )}
+      {/* A newer message replaces the one passed from the previous page. */}
+      {pageMessage ? <PageMessage message={pageMessage} /> : <FlashMessage />}
 
       {challenges.length === 0 ? (
         <Alert variant="info">
@@ -204,7 +210,8 @@ const MyChallengesPage = () => {
                               challenge.challengeId,
                               challenge.isPublished
                                 ? 'unpublish'
-                                : 'publish'
+                                : 'publish',
+                              challenge.isCore
                             )
                           }
                         >
@@ -221,7 +228,7 @@ const MyChallengesPage = () => {
                             variant="outline-primary"
                             className="my-challenges-type-button change-type-button"
                             disabled={actionMutation.isPending}
-                            onClick={() => handleAction(challenge.challengeId, 'change-type')}
+                            onClick={() => handleAction(challenge.challengeId, 'change-type', challenge.isCore)}
                           >
                             Change Type
                           </Button>

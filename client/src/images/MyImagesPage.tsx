@@ -113,13 +113,10 @@ const MyImagesPage = () => {
             Upload and manage images used in your challenges and questions.
           </p>
         </div>
-
-        <Link to="/my-challenges" className="btn btn-outline-secondary">
-          Back to My Challenges
-        </Link>
       </div>
 
-      <FlashMessage />
+      {/* A newer message replaces the one passed from the previous page. */}
+      {!successMessage && !errorMessage && <FlashMessage />}
 
         {successMessage && (
         <Alert variant="success">
