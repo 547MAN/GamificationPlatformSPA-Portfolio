@@ -11,11 +11,14 @@ namespace GamificationPlatform.Controllers
     public class AchievementNotificationController : ControllerBase
     {
         private readonly IAchievementRepository _achievementRepository;
+        private readonly ILogger<AchievementNotificationController> _logger;
 
         public AchievementNotificationController(
-            IAchievementRepository achievementRepository)
+            IAchievementRepository achievementRepository,
+            ILogger<AchievementNotificationController> logger)
         {
             _achievementRepository = achievementRepository;
+            _logger = logger;
         }
 
         [HttpGet("unseen")]
@@ -23,6 +26,9 @@ namespace GamificationPlatform.Controllers
         {
             if (!TryGetCurrentUserId(out int userId))
             {
+                _logger.LogWarning(
+                    "Achievement notification request rejected because the user ID is missing.");
+
                 return Unauthorized();
             }
 
@@ -46,6 +52,9 @@ namespace GamificationPlatform.Controllers
         {
             if (!TryGetCurrentUserId(out int userId))
             {
+                _logger.LogWarning(
+                    "Achievement notification request rejected because the user ID is missing.");
+
                 return Unauthorized();
             }
 
@@ -54,6 +63,11 @@ namespace GamificationPlatform.Controllers
 
             if (!markedAsSeen)
             {
+                _logger.LogWarning(
+                    "Notification {UserAchievementId} could not be marked as seen for user {UserId}.",
+                    userAchievementId,
+                    userId);
+
                 return NotFound();
             }
 

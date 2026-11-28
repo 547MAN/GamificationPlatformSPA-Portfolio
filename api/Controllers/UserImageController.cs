@@ -168,8 +168,9 @@ namespace GamificationPlatform.Controllers
                 challenge.ImageUrl = fallbackImage.ImageUrl;
             }
 
-            _context.UserImages.Remove(image);
-            await _context.SaveChangesAsync();
+            // The repository shares this request's database context, so the
+            // challenge cover changes above are saved together with the deletion.
+            await _imageRepository.DeleteImageAsync(image);
 
             string filePath = Path.Combine(
                 _environment.WebRootPath,
@@ -196,10 +197,8 @@ namespace GamificationPlatform.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllImages()
         {
-            // Include the uploader's username.
-            var userImages = await _context.UserImages
-                .Include(image => image.User)
-                .ToListAsync();
+            // Newest first, with the uploader's username.
+            var userImages = await _imageRepository.GetAllImagesAsync();
 
             var defaultImages = await _imageService.GetDefaultImagesAsync();
 

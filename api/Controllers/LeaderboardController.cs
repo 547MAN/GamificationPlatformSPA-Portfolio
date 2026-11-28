@@ -12,15 +12,18 @@ namespace GamificationPlatform.Controllers
         private readonly IChallengeRepository _challengeRepository;
         private readonly IAttemptRepository _attemptRepository;
         private readonly UserManager<User> _userManager;
+        private readonly ILogger<LeaderboardController> _logger;
 
         public LeaderboardController(
             IChallengeRepository challengeRepository,
             IAttemptRepository attemptRepository,
-            UserManager<User> userManager)
+            UserManager<User> userManager,
+            ILogger<LeaderboardController> logger)
         {
             _challengeRepository = challengeRepository;
             _attemptRepository = attemptRepository;
             _userManager = userManager;
+            _logger = logger;
         }
 
         [HttpGet("challenges/{id:int}")]
@@ -29,6 +32,10 @@ namespace GamificationPlatform.Controllers
             var challenge = await _challengeRepository.GetChallengeWithQuestionsAsync(id);
             if (challenge == null)
             {
+                _logger.LogWarning(
+                    "Leaderboard requested for challenge {ChallengeId}, but the challenge was not found.",
+                    id);
+
                 return NotFound();
             }
 
@@ -37,6 +44,10 @@ namespace GamificationPlatform.Controllers
                 (!int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out int currentUserId) ||
                  challenge.CreatedByUserId != currentUserId))
             {
+                _logger.LogWarning(
+                    "Unauthorised access to unpublished challenge leaderboard {ChallengeId}.",
+                    id);
+
                 return NotFound();
             }
 

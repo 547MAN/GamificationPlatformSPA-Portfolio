@@ -1,5 +1,6 @@
 
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -30,13 +31,13 @@ namespace GamificationPlatform.Controllers
         public async Task<IActionResult> GetUsers()
         {
             var users = await _userRepository.GetAllUsersAsync();
-            var result = new List<object>();
+            var result = new List<AdminUserDTO>();
 
             foreach (var user in users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
 
-                result.Add(new
+                result.Add(new AdminUserDTO
                 {
                     UserId = user.Id,
                     Username = user.UserName,
@@ -55,7 +56,13 @@ namespace GamificationPlatform.Controllers
             var user = await _userRepository.GetUserWithDetailsAsync(id);
 
             if (user == null)
+            {
+                _logger.LogWarning(
+                    "User details requested for user {UserId}, but the user was not found.",
+                    id);
+
                 return NotFound();
+            }
 
             var roles = await _userManager.GetRolesAsync(user);
 
