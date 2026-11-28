@@ -1,4 +1,4 @@
-/* Achievement notifications, matching Subapp 1 (achievements.css) in size and placement. */
+/* Achievement notifications */
 .achievement-notification-container {
   position: fixed;
   top: calc(var(--site-navbar-height, 65px) + 12px);
@@ -174,7 +174,7 @@
   }
 }
 
-/* Smaller screens show one notification at the bottom centre, as in Subapp 1.
+/* Smaller screens show one notification at the bottom centre.
    Keep this breakpoint in sync with the 992px check in AchievementNotifications.tsx. */
 @media (max-width: 991.98px) {
   .achievement-notification-container {

@@ -1,6 +1,5 @@
 
 using GamificationPlatform.Models;
-using Microsoft.AspNetCore.Http;
 
 namespace GamificationPlatform.Services
 {

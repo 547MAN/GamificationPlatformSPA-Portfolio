@@ -8,7 +8,7 @@
 }
 
 /* React-Bootstrap adds .navbar-expand, which stops the navbar from wrapping.
-   Let it wrap onto a second row on narrow screens, as in Subapp 1, so it never
+   Let it wrap onto a second row on narrow screens, so it never
    makes the page wider than the window. */
 .site-navbar.navbar-expand {
   flex-wrap: wrap;
@@ -97,7 +97,7 @@
   text-decoration: none;
 }
 
-/* Welcome text and Logout sit 16px apart with no extra side padding, as in Subapp 1. */
+/* Welcome text and Logout sit 16px apart with no extra side padding. */
 .site-navbar .site-navbar-end .nav-link {
   padding-left: 0;
   padding-right: 0;
@@ -258,7 +258,7 @@
 
 /* Responsive */
 
-/* Welcome text and brand size stay as on larger screens, as in Subapp 1;
+/* Welcome text and brand size stay as on larger screens;
    the navbar wraps onto a second row instead. */
 @media (max-width: 575.98px) {
   .site-sidebar .offcanvas-header {
@@ -298,7 +298,7 @@
     min-width: 0;
   }
 
-  /* Same link size as Subapp 1, which also sets the navbar height. */
+  /* The link size also sets the navbar height. */
   .site-navbar .site-navbar-primary .nav-link {
     white-space: nowrap;
     padding: 10px 8px;
@@ -335,7 +335,7 @@
   white-space: normal;
   background: #111833;
   color: #fff;
-  /* Same as the Subapp 1 skip link: light border plus the shared focus outline. */
+  /* Light border plus the shared focus outline. */
   border: 2px solid var(--focus-ring);
   border-radius: 6px;
 }

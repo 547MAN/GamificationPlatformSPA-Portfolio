@@ -24,7 +24,7 @@ type SavedAnswers = {
 }
 
 // Each attempt keeps its answers in sessionStorage, so a refresh does not lose
-// them, as in Subapp 1.
+// them.
 const answersStorageKey = (attemptId: number) => `challengeAnswers_${attemptId}`
 
 const loadSavedAnswers = (attemptId: number): SavedAnswers | null => {

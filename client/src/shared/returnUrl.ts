@@ -1,4 +1,4 @@
-// Helpers for returning to the page the user came from, like returnUrl in Subapp 1.
+// Helpers for returning to the page the user came from.
 
 // Accept only paths inside this app, so a link cannot send the user to another site.
 export const getSafeReturnUrl = (value: string | null | undefined): string | null => {

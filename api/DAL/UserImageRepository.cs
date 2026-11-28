@@ -22,15 +22,6 @@ namespace GamificationPlatform.DAL
                 .ToListAsync();
         }
 
-        // Gets all uploaded images (admin only).
-        public async Task<List<UserImage>> GetAllImagesAsync()
-        {
-            return await _context.UserImages
-                .Include(image => image.User)
-                .OrderByDescending(image => image.UserImageId)
-                .ToListAsync();
-        }
-
         // Gets one image by its ID.
         public async Task<UserImage?> GetImageByIdAsync(int imageId)
         {
@@ -44,14 +35,5 @@ namespace GamificationPlatform.DAL
             _context.UserImages.Add(image);
 
             await _context.SaveChangesAsync();
-        }
-
-        // Deletes an image record from the database.
-        public async Task DeleteImageAsync(UserImage image)
-        {
-            _context.UserImages.Remove(image);
-
-            await _context.SaveChangesAsync();
-        }
-    }
+        }    }
 }

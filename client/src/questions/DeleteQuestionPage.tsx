@@ -31,7 +31,7 @@ const DeleteQuestionPage = () => {
   const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
 
-  // Return to the page the user came from, as in Subapp 1.
+  // Return to the page the user came from.
   const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
 
   const challengeQuery = useQuery({

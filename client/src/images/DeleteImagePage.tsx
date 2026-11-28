@@ -12,7 +12,7 @@ type DeleteImagePageProps = {
   isDefaultImage?: boolean
 }
 
-// Shared confirmation page for deleting library images, as ConfirmDelete in Subapp 1.
+// Shared confirmation page for deleting default and user images.
 const DeleteImagePage = ({ isDefaultImage = false }: DeleteImagePageProps) => {
   usePageTitle('Delete Image')
   const { id } = useParams()

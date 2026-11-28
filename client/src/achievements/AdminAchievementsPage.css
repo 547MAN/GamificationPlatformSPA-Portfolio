@@ -168,7 +168,7 @@
   line-height: 1.2;
 }
 
-/* Match vertical spacing in Subapp 1 */
+/* No extra vertical padding around the page */
 .achievement-admin-page {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
@@ -183,7 +183,7 @@
   margin-bottom: 0;
 }
 
-/* Match Publish button in Subapp 1 */
+/* Publish button: green outline that stays readable on the dark card */
 .achievement-admin-page .achievement-admin-actions .btn-outline-success {
   color: #91efc4;
   border-color: #91efc4;

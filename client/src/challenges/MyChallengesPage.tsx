@@ -69,7 +69,6 @@ const MyChallengesPage = () => {
     },
   })
 
-  // Same messages as Subapp 1.
   const handleAction = (id: number, action: ChallengeAction, isCore: boolean) => {
     const successMessages: Record<ChallengeAction, string> = {
       publish: 'Challenge published successfully.',

@@ -198,7 +198,7 @@ const AdminUserDetailsPage = () => {
                           Edit
                         </Link>
 
-                        {/* Deletion uses the same confirmation page as My Challenges, as in Subapp 1. */}
+                        {/* Deletion uses the same confirmation page as My Challenges. */}
                         <Link
                           to={withReturnUrl(`/challenges/${challenge.challengeId}/delete`, `/admin/users/${userId}`)}
                           className="btn btn-sm btn-outline-danger"

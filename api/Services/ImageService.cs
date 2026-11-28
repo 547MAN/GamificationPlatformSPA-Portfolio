@@ -1,7 +1,6 @@
 
 using GamificationPlatform.DAL;
 using GamificationPlatform.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace GamificationPlatform.Services

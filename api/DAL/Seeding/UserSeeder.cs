@@ -7,7 +7,6 @@ namespace GamificationPlatform.DAL
     public static class UserSeeder
     {
         public static async Task SeedAsync(
-            ChallengeDbContext context,
             UserManager<User> userManager,
             RoleManager<IdentityRole<int>> roleManager)
         {

@@ -1,5 +1,4 @@
 
-using Microsoft.AspNetCore.Identity;
 using GamificationPlatform.Models;
 
 namespace GamificationPlatform.DAL
@@ -7,8 +6,7 @@ namespace GamificationPlatform.DAL
     public static class ActivitySeeder
     {
         public static async Task SeedAsync(
-            ChallengeDbContext context,
-            UserManager<User> userManager)
+            ChallengeDbContext context)
         {
             // Users with IDs 7–12 are created by UserSeeder.
             var extraUserIds = new[] { 7, 8, 9, 10, 11, 12 };

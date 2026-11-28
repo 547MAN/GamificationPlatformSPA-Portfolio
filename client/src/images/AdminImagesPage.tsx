@@ -171,7 +171,7 @@ const AdminImagesPage = () => {
       setErrorMessage('This image is used by questions. Replace it in those questions before deleting it.')
       return false
     }
-    // The confirmation page shows the affected challenge covers, as in Subapp 1.
+    // The confirmation page shows the affected challenge covers.
     return true
   }
 

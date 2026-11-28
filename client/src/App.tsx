@@ -93,8 +93,8 @@ const AdminUserDetailsPage = lazy(
 )
 
 // Reset scroll and keyboard focus on page changes, not on query or hash changes.
-// A full page load in Subapp 1 starts at the top, so the next Tab reaches the
-// skip link; without this, focus would stay on the link that was clicked.
+// As after a full page load, the next Tab then reaches the skip link; without
+// this, focus would stay on the link that was clicked.
 const ScrollToTop = () => {
   const { pathname } = useLocation()
   const focusStartRef = useRef<HTMLDivElement>(null)

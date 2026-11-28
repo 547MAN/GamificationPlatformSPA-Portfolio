@@ -1,4 +1,5 @@
 .admin-images-page {
+  padding-bottom: 15px;
   color: #f5f7ff;
 }
 
@@ -24,7 +25,7 @@
   border-color: #53649b #53649b #253154;
 }
 
-/* Image cards - same card border as Subapp 1 */
+/* Image cards, with light text for the image names */
 .admin-images-page .admin-image-card {
   position: relative;
   overflow: visible;
@@ -32,10 +33,6 @@
   border: 1px solid rgba(125, 151, 230, 0.55);
   border-radius: 14px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-}
-
-/* Image names use the light card text colours from Subapp 1. */
-.admin-images-page .admin-image-card {
   --bs-card-color: #ffffff;
   color: #ffffff;
 }
@@ -157,7 +154,7 @@
   color: #fff;
 }
 
-/* Modal - Subapp 1 styling */
+/* Modal */
 .admin-images-modal .modal-content {
   background: #111833;
   border: 1px solid rgba(111, 132, 255, 0.35);
@@ -224,9 +221,4 @@
 
 .admin-images-modal .btn-close:hover {
   opacity: 1;
-}
-
-/* Space below the image gallery */
-.admin-images-page {
-  padding-bottom: 15px;
 }

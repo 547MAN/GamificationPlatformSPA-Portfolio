@@ -124,7 +124,7 @@ namespace GamificationPlatform.Controllers
             return CompleteAttemptAsync(challengeId, request, true);
         }
 
-        // Returns the current user's completed attempts, matching the MVC history ordering.
+        // Returns the current user's completed attempts: the best first, then the newest.
         [HttpGet("challenges/{challengeId:int}/history")]
         public async Task<IActionResult> History(int challengeId)
         {

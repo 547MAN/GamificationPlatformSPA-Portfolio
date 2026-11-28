@@ -3,7 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace GamificationPlatform.Validation
 {
-    // Only images stored in approved folders are accepted.
+    // Only image paths in the default image folder or the upload folder are accepted.
+    // The controllers also check that the image exists and that the user may use it.
     public sealed class AllowedImageAttribute : ValidationAttribute
     {
         public override bool IsValid(object? value)
@@ -20,9 +21,13 @@ namespace GamificationPlatform.Validation
                 return false;
             }
 
-            // Existing default images.
-            bool isDefaultImage = Enumerable.Range(1, 13)
-                .Any(number => image == $"/images/Question_{number}.png");
+            // Default images keep their file name, such as "Software architecture.png".
+            // The file name cannot contain a slash, so the path stays in the folder.
+            bool isDefaultImage =
+                System.Text.RegularExpressions.Regex.IsMatch(
+                    image,
+                    @"^/images/[^/\\]+\.(jpg|jpeg|png|webp)$",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
             // Uploaded images use a GUID filename.
             bool isUploadedImage =

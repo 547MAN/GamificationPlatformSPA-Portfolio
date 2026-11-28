@@ -18,7 +18,7 @@ const DeleteChallengePage = () => {
   const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
 
-  // Admin user details sends a returnUrl; My Challenges is the default, as in Subapp 1.
+  // Admin user details sends a returnUrl; My Challenges is the default.
   const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
 
   const { data: challenge, isPending, isError } = useQuery({
