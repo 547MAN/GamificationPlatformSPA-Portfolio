@@ -1,7 +1,6 @@
 
 using GamificationPlatform.DAL;
 using GamificationPlatform.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace GamificationPlatform.Services
 {
@@ -15,16 +14,16 @@ namespace GamificationPlatform.Services
         };
 
         private readonly IUserImageRepository _userImageRepository;
-        private readonly ChallengeDbContext _context;
+        private readonly IDefaultImageRepository _defaultImageRepository;
         private readonly IWebHostEnvironment _environment;
 
         public ImageService(
             IUserImageRepository userImageRepository,
-            ChallengeDbContext context,
+            IDefaultImageRepository defaultImageRepository,
             IWebHostEnvironment environment)
         {
             _userImageRepository = userImageRepository;
-            _context = context;
+            _defaultImageRepository = defaultImageRepository;
             _environment = environment;
         }
 
@@ -38,7 +37,7 @@ namespace GamificationPlatform.Services
         // Gets default images in the order used by the image selectors.
         public async Task<List<DefaultImage>> GetDefaultImagesAsync()
         {
-            var images = await _context.DefaultImages.ToListAsync();
+            var images = await _defaultImageRepository.GetAllAsync();
 
             return images
                 .OrderBy(image =>
@@ -69,8 +68,8 @@ namespace GamificationPlatform.Services
                 return true;
             }
 
-            bool isDefaultImage = await _context.DefaultImages
-                .AnyAsync(image => image.ImageUrl == imageUrl);
+            bool isDefaultImage = await _defaultImageRepository
+                .ExistsWithUrlAsync(imageUrl);
 
             if (isDefaultImage)
             {

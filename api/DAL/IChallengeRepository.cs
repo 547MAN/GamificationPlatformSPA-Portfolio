@@ -19,6 +19,10 @@ namespace GamificationPlatform.DAL
         Task<List<Challenge>> GetChallengesByUserIdAsync(
             int userId);
 
+        // Returns the challenges that use this image as their cover.
+        Task<List<Challenge>> GetChallengesByImageUrlAsync(
+            string imageUrl);
+
         // Returns a challenge by its id.
         Task<Challenge?> GetChallengeByIdAsync(
             int id);

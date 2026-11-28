@@ -117,6 +117,29 @@ namespace GamificationPlatform.DAL
             }
         }
 
+        // Returns the challenges that use this image as their cover.
+        public async Task<List<Challenge>> GetChallengesByImageUrlAsync(
+            string imageUrl)
+        {
+            try
+            {
+                return await _challengeDbContext.Challenges
+                    .Where(c => c.ImageUrl == imageUrl)
+                    .ToListAsync();
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogError(
+                    ex,
+                    "Database operation {Operation} failed in {Repository}.",
+                    nameof(GetChallengesByImageUrlAsync),
+                    nameof(ChallengeRepository));
+
+                // Preserve the failure and its original stack trace.
+                throw;
+            }
+        }
+
         // Returns a challenge without loading related data.
         public async Task<Challenge?> GetChallengeByIdAsync(
             int id)

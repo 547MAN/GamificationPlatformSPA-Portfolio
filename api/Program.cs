@@ -134,6 +134,7 @@ builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
 builder.Services.AddScoped<IUserImageRepository, UserImageRepository>();
+builder.Services.AddScoped<IDefaultImageRepository, DefaultImageRepository>();
 
 // Register business services.
 builder.Services.AddScoped<IAchievementService, AchievementService>();

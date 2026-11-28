@@ -5,7 +5,6 @@ using GamificationPlatform.Models;
 using GamificationPlatform.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace GamificationPlatform.Controllers
 {
@@ -18,20 +17,26 @@ namespace GamificationPlatform.Controllers
 
         private readonly IImageService _imageService;
         private readonly IUserImageRepository _imageRepository;
-        private readonly ChallengeDbContext _context;
+        private readonly IDefaultImageRepository _defaultImageRepository;
+        private readonly IChallengeRepository _challengeRepository;
+        private readonly IQuestionRepository _questionRepository;
         private readonly IWebHostEnvironment _environment;
         private readonly ILogger<UserImageController> _logger;
 
         public UserImageController(
             IImageService imageService,
             IUserImageRepository imageRepository,
-            ChallengeDbContext context,
+            IDefaultImageRepository defaultImageRepository,
+            IChallengeRepository challengeRepository,
+            IQuestionRepository questionRepository,
             IWebHostEnvironment environment,
             ILogger<UserImageController> logger)
         {
             _imageService = imageService;
             _imageRepository = imageRepository;
-            _context = context;
+            _defaultImageRepository = defaultImageRepository;
+            _challengeRepository = challengeRepository;
+            _questionRepository = questionRepository;
             _environment = environment;
             _logger = logger;
         }
@@ -134,14 +139,13 @@ namespace GamificationPlatform.Controllers
                 return Conflict(new { message = "Cannot delete this image because the Question 1 default image is unavailable." });
             }
 
-            var challenges = await _context.Challenges
-                .Where(c => c.ImageUrl == image.ImageUrl)
-                .ToListAsync();
+            var challenges = await _challengeRepository
+                .GetChallengesByImageUrlAsync(image.ImageUrl);
 
-            var questionUsage = await _context.Questions
-                .Where(q => q.ImageUrl == image.ImageUrl)
-                .Select(q => new { q.QuestionId, q.ChallengeId, q.Title })
-                .ToListAsync();
+            var questionUsage = (await _questionRepository
+                .GetQuestionsByImageUrlAsync(image.ImageUrl))
+                .Select(ToImpactQuestionDTO)
+                .ToList();
 
             if (questionUsage.Count > 0)
             {
@@ -155,7 +159,7 @@ namespace GamificationPlatform.Controllers
             if (!confirmed)
             {
                 return Conflict(new { message = "Confirm deletion before removing this image.",
-                    challenges = challenges.Select(c => new { c.ChallengeId, c.Title }) });
+                    challenges = challenges.Select(ToImpactChallengeDTO) });
             }
 
             foreach (var challenge in challenges)
@@ -274,8 +278,7 @@ namespace GamificationPlatform.Controllers
                     ImageUrl = $"/images/{fileName}"
                 };
 
-                _context.DefaultImages.Add(image);
-                await _context.SaveChangesAsync();
+                await _defaultImageRepository.AddAsync(image);
 
                 _logger.LogInformation(
                     "Admin uploaded default image {ImageId}.",
@@ -302,7 +305,7 @@ namespace GamificationPlatform.Controllers
             int id,
             [FromBody] RenameDefaultImageRequest request)
         {
-            var image = await _context.DefaultImages.FindAsync(id);
+            var image = await _defaultImageRepository.GetByIdAsync(id);
 
             if (image == null)
             {
@@ -318,7 +321,7 @@ namespace GamificationPlatform.Controllers
             }
 
             image.Name = name;
-            await _context.SaveChangesAsync();
+            await _defaultImageRepository.UpdateAsync(image);
 
             return NoContent();
         }
@@ -327,7 +330,7 @@ namespace GamificationPlatform.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetDefaultImageDeletionImpact(int id)
         {
-            var image = await _context.DefaultImages.FindAsync(id);
+            var image = await _defaultImageRepository.GetByIdAsync(id);
             if (image == null) return NotFound();
             var fallback = await GetFallbackImageAsync();
             return Ok(new DefaultImageDeletionImpactDTO
@@ -342,7 +345,7 @@ namespace GamificationPlatform.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteDefaultImage(int id, [FromQuery] bool confirmed = false)
         {
-            var image = await _context.DefaultImages.FindAsync(id);
+            var image = await _defaultImageRepository.GetByIdAsync(id);
 
             if (image == null)
             {
@@ -362,14 +365,13 @@ namespace GamificationPlatform.Controllers
                 return Conflict(new { message = "Question 1 is the fallback image and cannot be deleted." });
             }
 
-            var challenges = await _context.Challenges
-                .Where(c => c.ImageUrl == image.ImageUrl)
-                .ToListAsync();
+            var challenges = await _challengeRepository
+                .GetChallengesByImageUrlAsync(image.ImageUrl);
 
-            var questionUsage = await _context.Questions
-                .Where(q => q.ImageUrl == image.ImageUrl)
-                .Select(q => new { q.QuestionId, q.ChallengeId, q.Title })
-                .ToListAsync();
+            var questionUsage = (await _questionRepository
+                .GetQuestionsByImageUrlAsync(image.ImageUrl))
+                .Select(ToImpactQuestionDTO)
+                .ToList();
 
             if (questionUsage.Count > 0)
             {
@@ -383,7 +385,7 @@ namespace GamificationPlatform.Controllers
             if (!confirmed)
             {
                 return Conflict(new { message = "Confirm deletion before removing this default image.",
-                    challenges = challenges.Select(c => new { c.ChallengeId, c.Title }) });
+                    challenges = challenges.Select(ToImpactChallengeDTO) });
             }
 
             foreach (var challenge in challenges)
@@ -391,8 +393,8 @@ namespace GamificationPlatform.Controllers
                 challenge.ImageUrl = fallbackImage.ImageUrl;
             }
 
-            _context.DefaultImages.Remove(image);
-            await _context.SaveChangesAsync();
+            // Also saves the challenge covers changed above, as they share the context.
+            await _defaultImageRepository.DeleteAsync(image);
 
             string filePath = Path.Combine(
                 _environment.WebRootPath,
@@ -413,16 +415,28 @@ namespace GamificationPlatform.Controllers
 
         private async Task<ImageDeletionImpactDTO> BuildDeletionImpactAsync(string imageUrl, string imageName)
         {
-            var challenges = await _context.Challenges
-                .Where(c => c.ImageUrl == imageUrl)
-                .Select(c => new ImpactChallengeDTO { ChallengeId = c.ChallengeId, Title = c.Title })
-                .ToListAsync();
-            var questions = await _context.Questions
-                .Where(q => q.ImageUrl == imageUrl)
-                .Select(q => new ImpactQuestionDTO { QuestionId = q.QuestionId, ChallengeId = q.ChallengeId, Title = q.Title })
-                .ToListAsync();
-            return new ImageDeletionImpactDTO { ImageName = imageName, Challenges = challenges, Questions = questions };
+            var challenges = await _challengeRepository.GetChallengesByImageUrlAsync(imageUrl);
+            var questions = await _questionRepository.GetQuestionsByImageUrlAsync(imageUrl);
+            return new ImageDeletionImpactDTO
+            {
+                ImageName = imageName,
+                Challenges = challenges.Select(ToImpactChallengeDTO).ToList(),
+                Questions = questions.Select(ToImpactQuestionDTO).ToList()
+            };
         }
+
+        private static ImpactChallengeDTO ToImpactChallengeDTO(Challenge challenge) => new ImpactChallengeDTO
+        {
+            ChallengeId = challenge.ChallengeId,
+            Title = challenge.Title
+        };
+
+        private static ImpactQuestionDTO ToImpactQuestionDTO(Question question) => new ImpactQuestionDTO
+        {
+            QuestionId = question.QuestionId,
+            ChallengeId = question.ChallengeId,
+            Title = question.Title
+        };
 
         private static DefaultImageDTO ToDefaultImageDTO(DefaultImage image) => new DefaultImageDTO
         {
@@ -436,12 +450,7 @@ namespace GamificationPlatform.Controllers
         // Refuse deletion rather than leave broken image references if it is missing.
         private async Task<DefaultImage?> GetFallbackImageAsync()
         {
-            var image = await _context.DefaultImages
-                .Where(candidate => candidate.Name == "Question 1" ||
-                                    candidate.ImageUrl == "/images/Question_1.png")
-                .OrderByDescending(candidate => candidate.Name == "Question 1")
-                .ThenBy(candidate => candidate.DefaultImageId)
-                .FirstOrDefaultAsync();
+            var image = await _defaultImageRepository.GetFallbackAsync();
 
             if (image == null || string.IsNullOrWhiteSpace(image.ImageUrl))
             {
