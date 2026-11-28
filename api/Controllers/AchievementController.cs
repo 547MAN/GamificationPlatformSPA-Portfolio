@@ -216,10 +216,9 @@ namespace GamificationPlatform.Controllers
                 ModelState.AddModelError(nameof(request.Type), "Invalid achievement type.");
             if (request.Points is not (5 or 10 or 15 or 20))
                 ModelState.AddModelError(nameof(request.Points), "AP must be 5, 10, 15 or 20.");
-            if (request.RequirementValue <= 0)
-                ModelState.AddModelError(nameof(request.RequirementValue), "Requirement must be greater than zero.");
-            if (request.Type == "ScorePercentage" && request.RequirementValue > 100)
-                ModelState.AddModelError(nameof(request.RequirementValue), "Percentage requirements cannot exceed 100.");
+            int maximum = request.Type == "ScorePercentage" ? 100 : 1000;
+            if (request.RequirementValue < 1 || request.RequirementValue > maximum)
+                ModelState.AddModelError(nameof(request.RequirementValue), $"Requirement must be between 1 and {maximum}.");
         }
 
         private bool TryGetUserId(out int userId) =>
@@ -308,7 +307,7 @@ namespace GamificationPlatform.Controllers
         [Required, StringLength(100)]
         public string Name { get; set; } = string.Empty;
 
-        [Required, StringLength(500)]
+        [Required, StringLength(300)]
         public string Description { get; set; } = string.Empty;
 
         [Required]
