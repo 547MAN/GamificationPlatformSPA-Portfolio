@@ -1,6 +1,5 @@
 
 using System.ComponentModel.DataAnnotations;
-using GamificationPlatform.Validation;
 
 namespace GamificationPlatform.Models
 {
@@ -30,8 +29,6 @@ namespace GamificationPlatform.Models
             ErrorMessage = "Points must be between 1 and 100.")]
         public int Points { get; set; }
 
-        [AllowedImage(
-            ErrorMessage = "Please select one of the available images.")]
         public string? ImageUrl { get; set; }
 
         [Required]

@@ -24,7 +24,6 @@ namespace GamificationPlatform.Models
         public int MaxPoints { get; set; }
 
         [ValidateNever]
-        [AllowedImage(ErrorMessage = "Please select one of the available images.")]
         public string ImageUrl { get; set; } = string.Empty;
 
         // Null means unlimited time.
