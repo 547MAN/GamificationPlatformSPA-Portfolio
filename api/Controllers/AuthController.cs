@@ -54,9 +54,24 @@ namespace GamificationPlatform.Controllers
 
             if (!result.Succeeded)
             {
+                if (result.IsLockedOut)
+                {
+                    _logger.LogWarning(
+                        "Login rejected because user {UserId} is temporarily locked out.",
+                        user.Id);
+
+                    return Unauthorized(new
+                    {
+                        code = "AccountLocked",
+                        message = "Your account is temporarily locked. Please try again later."
+                    });
+                }
+
                 _logger.LogWarning(
-                    "Failed login attempt for user {UserId}.",
-                    user.Id);
+                    "Failed login attempt for user {UserId}. Failed access count: {FailedAccessCount}; lockout enabled: {LockoutEnabled}.",
+                    user.Id,
+                    await _userManager.GetAccessFailedCountAsync(user),
+                    await _userManager.GetLockoutEnabledAsync(user));
 
                 return Unauthorized("Invalid username/email or password.");
             }

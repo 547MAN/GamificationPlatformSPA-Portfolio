@@ -61,6 +61,7 @@ builder.Services
 
         options.User.RequireUniqueEmail = true;
 
+        options.Lockout.AllowedForNewUsers = true;
         options.Lockout.DefaultLockoutTimeSpan =
             TimeSpan.FromMinutes(5);
         options.Lockout.MaxFailedAccessAttempts = 5;

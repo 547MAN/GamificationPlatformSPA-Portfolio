@@ -68,11 +68,17 @@ const login = async (credentials: LoginRequest): Promise<AuthResponse> => {
   })
 
   if (!response.ok) {
-    throw new Error(
-      response.status === 401
-        ? 'Invalid username/email or password.'
-        : 'Login failed. Please try again.'
-    )
+    if (response.status === 401) {
+      const payload: unknown = await response.json().catch(() => null)
+      if (payload && typeof payload === 'object' &&
+          'code' in payload && payload.code === 'AccountLocked') {
+        throw new Error('Your account is temporarily locked. Please try again later.')
+      }
+
+      throw new Error('Invalid username/email or password.')
+    }
+
+    throw new Error('Login failed. Please try again.')
   }
 
   return response.json() as Promise<AuthResponse>
