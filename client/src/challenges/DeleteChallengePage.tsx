@@ -4,7 +4,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSafeReturnUrl } from '../shared/returnUrl'
 import { useAuth } from '../auth/AuthContext'
 import ChallengeService from '../services/ChallengeService'
-import '../questions/QuestionFormPage.css'
 import usePageTitle from '../shared/usePageTitle'
 import { getImageUrl } from '../shared/imageUrl'
 
