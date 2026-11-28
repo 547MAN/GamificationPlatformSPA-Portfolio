@@ -182,7 +182,9 @@ const EditForm = ({ challenge }: EditFormProps) => {
         queryClient.invalidateQueries({ queryKey: ['admin-user-details'] }),
       ])
 
-      navigate(returnUrl ?? '/my-challenges')
+      navigate(returnUrl ?? '/my-challenges', {
+        state: { successMessage: 'Challenge updated successfully.' },
+      })
     },
     onError: (error: Error) => {
       setErrorMessage(error.message)
@@ -235,7 +237,8 @@ const EditForm = ({ challenge }: EditFormProps) => {
     <Container className="create-challenge-page management-page my-4">
       <h1 className="mb-4">Update Challenge</h1>
 
-      <FlashMessage />
+      {/* A newer message replaces the one passed from the previous page. */}
+      {!errorMessage && Object.keys(fieldErrors).length === 0 && <FlashMessage />}
 
       <Card className="border-warning">
         <Card.Body>

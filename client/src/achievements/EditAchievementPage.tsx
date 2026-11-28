@@ -48,7 +48,9 @@ const EditAchievementPage = () => {
       await queryClient.invalidateQueries({
         queryKey: ['admin-achievements'],
       })
-      navigate('/admin/achievements')
+      navigate('/admin/achievements', {
+        state: { successMessage: 'Achievement updated successfully.' },
+      })
     },
 
     onError: (error: Error) => {
@@ -141,7 +143,7 @@ const EditAchievementPage = () => {
               <Alert ref={errorRef} tabIndex={-1} variant="danger" role="alert">
                 <strong>Please correct the following errors:</strong>
                 {attempted && (
-                  <ul className="mb-0">
+                  <ul className="mb-0 mt-2">
                     {Object.entries(errors).map(([field, message]) => <li key={field}>{message}</li>)}
                   </ul>
                 )}

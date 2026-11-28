@@ -7,6 +7,8 @@ import AdminAchievementService from '../services/AdminAchievementService'
 import './AchievementsPage.css'
 import './AdminAchievementsPage.css'
 import usePageTitle from '../shared/usePageTitle'
+import FlashMessage from '../shared/FlashMessage'
+import PageMessage, { type PageMessageState } from '../shared/PageMessage'
 
 interface PublishRequest {
   id: number
@@ -16,7 +18,7 @@ interface PublishRequest {
 const AdminAchievementsPage = () => {
   usePageTitle('Achievement Management')
   const queryClient = useQueryClient()
-  const [actionError, setActionError] = useState<string | null>(null)
+  const [pageMessage, setPageMessage] = useState<PageMessageState>(null)
 
   const {
     data: achievements = [],
@@ -34,19 +36,26 @@ const AdminAchievementsPage = () => {
         ? AdminAchievementService.unpublish(id)
         : AdminAchievementService.publish(id),
 
-    onSuccess: async () => {
+    onSuccess: async (_result, { isActive }) => {
+      // Same messages as Subapp 1.
+      setPageMessage({
+        variant: 'success',
+        text: isActive
+          ? 'Achievement unpublished successfully.'
+          : 'Achievement published successfully.',
+      })
+
       await queryClient.invalidateQueries({
         queryKey: ['admin-achievements'],
       })
     },
 
     onError: (error: Error) => {
-      setActionError(error.message)
+      setPageMessage({ variant: 'danger', text: error.message })
     },
   })
 
   const handlePublish = (id: number, isActive: boolean) => {
-    setActionError(null)
     publishMutation.mutate({ id, isActive })
   }
 
@@ -89,15 +98,8 @@ const AdminAchievementsPage = () => {
         </div>
       </div>
 
-      {actionError && (
-        <Alert
-          variant="danger"
-          dismissible
-          onClose={() => setActionError(null)}
-        >
-          {actionError}
-        </Alert>
-      )}
+      {/* A newer message replaces the one passed from the previous page. */}
+      {pageMessage ? <PageMessage message={pageMessage} /> : <FlashMessage />}
 
       <div className="achievement-list achievement-admin-list">
         {achievements.map((achievement) => {

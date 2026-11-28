@@ -8,7 +8,7 @@ import {
   Form,
   Spinner,
 } from 'react-bootstrap'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import QuizService from '../services/QuizService'
 import ChallengeService from '../services/ChallengeService'
 import type {
@@ -18,8 +18,30 @@ import type {
 import './QuizPage.css'
 import usePageTitle from '../shared/usePageTitle'
 
+type SavedAnswers = {
+  answers: Record<number, number[]>
+  textAnswers: Record<number, string>
+}
+
+// Each attempt keeps its answers in sessionStorage, so a refresh does not lose
+// them, as in Subapp 1.
+const answersStorageKey = (attemptId: number) => `challengeAnswers_${attemptId}`
+
+const loadSavedAnswers = (attemptId: number): SavedAnswers | null => {
+  try {
+    const saved = sessionStorage.getItem(answersStorageKey(attemptId))
+    return saved ? (JSON.parse(saved) as SavedAnswers) : null
+  } catch {
+    return null
+  }
+}
+
 const QuizPage = () => {
   const { id } = useParams()
+  const [searchParams] = useSearchParams()
+  // Keep "Back to My Challenges" when the user came from there.
+  const originQuery =
+    searchParams.get('fromMyChallenges') === 'true' ? '?fromMyChallenges=true' : ''
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
@@ -55,36 +77,54 @@ const QuizPage = () => {
     textAnswersRef.current = textAnswers
   }, [answers, textAnswers])
 
+  // Starting a quiz creates an attempt on the server. React runs effects twice
+  // in development, so remember which challenge was started and only start it once.
+  const startedChallengeId = useRef<number | null>(null)
+
   useEffect(() => {
-    if (!validId) return
+    if (!validId || startedChallengeId.current === challengeId) return
 
-    let active = true
-
+    startedChallengeId.current = challengeId
     setIsStarting(true)
     setStartError('')
 
     QuizService.startQuiz(challengeId)
       .then((result) => {
-        if (active) {
-          setQuiz(result)
-          setIsStarting(false)
+        const saved = loadSavedAnswers(result.challengeAttemptId)
+        if (saved) {
+          setAnswers(saved.answers ?? {})
+          setTextAnswers(saved.textAnswers ?? {})
         }
+
+        setQuiz(result)
+        setIsStarting(false)
       })
       .catch((error: unknown) => {
-        if (active) {
-          setStartError(
-            error instanceof Error
-              ? error.message
-              : 'Could not start challenge.'
-          )
-          setIsStarting(false)
-        }
+        setStartError(
+          error instanceof Error
+            ? error.message
+            : 'Could not start challenge.'
+        )
+        setIsStarting(false)
       })
-
-    return () => {
-      active = false
-    }
   }, [challengeId, validId])
+
+  // Save the answers whenever they change while the attempt is open.
+  useEffect(() => {
+    if (!quiz || completionStarted.current) return
+
+    sessionStorage.setItem(
+      answersStorageKey(quiz.challengeAttemptId),
+      JSON.stringify({ answers, textAnswers })
+    )
+  }, [quiz, answers, textAnswers])
+
+  // The attempt is finished, so its saved answers are no longer needed.
+  const clearSavedAnswers = () => {
+    if (quiz) {
+      sessionStorage.removeItem(answersStorageKey(quiz.challengeAttemptId))
+    }
+  }
 
   const {
     mutate: submitQuiz,
@@ -95,11 +135,13 @@ const QuizPage = () => {
     mutationFn: (submission: QuizSubmissionRequest) =>
       QuizService.submitQuiz(challengeId, submission),
     onSuccess: async (result) => {
+      clearSavedAnswers()
+
       await queryClient.invalidateQueries({
         queryKey: ['completed-challenges'],
       })
 
-      navigate(`/quiz/attempts/${result.challengeAttemptId}`, {
+      navigate(`/quiz/attempts/${result.challengeAttemptId}${originQuery}`, {
         replace: true,
       })
     },
@@ -117,13 +159,18 @@ const QuizPage = () => {
   } = useMutation({
     mutationFn: (submission: QuizSubmissionRequest) =>
       QuizService.exitQuiz(challengeId, submission),
-    onSuccess: async () => {
+    onSuccess: async (result) => {
+      clearSavedAnswers()
+
       await queryClient.invalidateQueries({
         queryKey: ['completed-challenges'],
       })
 
-      navigate(`/challenges/${challengeId}`, {
+      navigate(`/challenges/${challengeId}${originQuery}`, {
         replace: true,
+        state: {
+          successMessage: `Challenge ended. Your attempt was submitted with ${result.score} / ${result.maxScore} points.`,
+        },
       })
     },
     onError: () => {
@@ -273,7 +320,7 @@ const handleExit = () => {
         <Alert variant="danger">
           Could not start challenge: {startError}
         </Alert>
-        <Link to={`/challenges/${challengeId}`}>
+        <Link to={`/challenges/${challengeId}${originQuery}`}>
           Back to Challenge
         </Link>
       </Container>
@@ -356,7 +403,7 @@ const handleExit = () => {
             <>
               <strong>Time Remaining:</strong>
               <span className={remainingSeconds <= 60 ? 'text-danger fw-bold' : ''}>
-                {Math.floor(remainingSeconds / 60)}:
+                {String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:
                 {String(remainingSeconds % 60).padStart(2, '0')}
               </span>
             </>

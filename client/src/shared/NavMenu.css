@@ -117,6 +117,9 @@
 }
 
 .matrix-toggle {
+  /* The navbar button keeps its blue-grey frame. */
+  --bs-btn-color: var(--home-muted);
+  --bs-btn-border-color: #91a5df;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Alert, Container, Spinner } from 'react-bootstrap'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import QuizService from '../services/QuizService'
 import './QuizResultPage.css'
 import usePageTitle from '../shared/usePageTitle'
@@ -9,6 +9,10 @@ import { formatDateTime } from '../shared/formatDate'
 const QuizResultPage = () => {
   usePageTitle('Attempt Details')
   const { attemptId } = useParams()
+  const [searchParams] = useSearchParams()
+  // Keep "Back to My Challenges" when the user came from there.
+  const originQuery =
+    searchParams.get('fromMyChallenges') === 'true' ? '?fromMyChallenges=true' : ''
   const id = Number(attemptId)
   const validId = Number.isInteger(id) && id > 0
 
@@ -48,7 +52,7 @@ const QuizResultPage = () => {
 
   return (
     <Container className="quiz-result-page">
-      <Link to={`/challenges/${result.challengeId}`} className="challenge-details-back">
+      <Link to={`/challenges/${result.challengeId}${originQuery}`} className="challenge-details-back">
         ← Back to Challenge
       </Link>
 
@@ -190,7 +194,7 @@ const QuizResultPage = () => {
       })}
 
       <Link
-        to={`/challenges/${result.challengeId}`}
+        to={`/challenges/${result.challengeId}${originQuery}`}
         className="btn btn-outline-primary quiz-result-back-button"
       >
         Back to Challenge

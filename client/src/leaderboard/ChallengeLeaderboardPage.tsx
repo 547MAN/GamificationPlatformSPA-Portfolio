@@ -2,6 +2,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Alert, Container, Spinner, Table } from 'react-bootstrap'
 import { Link, useParams } from 'react-router-dom'
+import BackLink from '../shared/BackLink'
 import LeaderboardService from '../services/LeaderboardService'
 import './ChallengeLeaderboardPage.css'
 import usePageTitle from '../shared/usePageTitle'
@@ -139,12 +140,10 @@ const ChallengeLeaderboardPage = () => {
         <Alert variant="info">No scores yet.</Alert>
       )}
 
-      <Link
-        to={`/challenges/${challengeId}`}
+      <BackLink
+        fallback={`/challenges/${challengeId}`}
         className="btn btn-outline-primary leaderboard-back-button mt-4"
-      >
-        Back to Challenge
-      </Link>
+      />
     </Container>
   )
 }

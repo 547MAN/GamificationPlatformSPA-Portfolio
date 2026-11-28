@@ -33,7 +33,9 @@ const DeleteAchievementPage = () => {
       await queryClient.invalidateQueries({
         queryKey: ['admin-achievements'],
       })
-      navigate('/admin/achievements')
+      navigate('/admin/achievements', {
+        state: { successMessage: 'Achievement deleted successfully.' },
+      })
     },
 
     onError: (error: Error) => {

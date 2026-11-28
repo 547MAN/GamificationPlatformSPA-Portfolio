@@ -197,6 +197,24 @@ namespace GamificationPlatform.Controllers
             return Ok(history);
         }
 
+        // Tells whether the current user left an attempt without finishing it,
+        // so the challenge page can offer to continue it.
+        [HttpGet("challenges/{challengeId:int}/unfinished")]
+        public async Task<IActionResult> HasUnfinishedAttempt(int challengeId)
+        {
+            if (!TryGetCurrentUserId(out int userId))
+                return Unauthorized();
+
+            var userChallenge = await _attemptRepository
+                .GetUserChallengeAsync(userId, challengeId);
+
+            bool hasUnfinishedAttempt = userChallenge != null &&
+                await _attemptRepository
+                    .GetUnfinishedAttemptAsync(userChallenge.UserChallengeId) != null;
+
+            return Ok(new { hasUnfinishedAttempt });
+        }
+
         [HttpGet("attempts/{id:int}")]
         public async Task<IActionResult> AttemptDetails(int id)
         {

@@ -39,7 +39,9 @@ const DeleteChallengePage = () => {
         queryClient.invalidateQueries({ queryKey: ['admin-user-details'] }),
         queryClient.invalidateQueries({ queryKey: ['admin-users'] }),
       ])
-      navigate(returnUrl ?? '/my-challenges')
+      navigate(returnUrl ?? '/my-challenges', {
+        state: { successMessage: 'Challenge deleted successfully.' },
+      })
     },
   })
 

@@ -57,6 +57,13 @@ const apiFetch = async (
       }
     }
 
+    // Some actions return a short plain-text reason, such as
+    // BadRequest("The challenge must have at least one question...").
+    if (response.status < 500 && contentType.includes('text/plain')) {
+      const text = (await response.text().catch(() => '')).trim()
+      if (text) throw new Error(text)
+    }
+
     throw new Error(
       response.status >= 500
         ? 'Something went wrong on the server. Please try again later.'

@@ -65,11 +65,6 @@
   --bs-btn-border-color: #91efc4;
 }
 
-.my-challenges-page .btn-outline-secondary {
-  --bs-btn-color: #d1d9ee;
-  --bs-btn-border-color: #91a5df;
-}
-
 /* Keep action buttons dark by default, with no Bootstrap fill or gradient. */
 .my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-community {
   background: transparent;
