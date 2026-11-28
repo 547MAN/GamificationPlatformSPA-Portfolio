@@ -1,6 +1,5 @@
 
 using System.ComponentModel.DataAnnotations;
-using GamificationPlatform.Validation;
 
 namespace GamificationPlatform.DTOs
 {
@@ -19,7 +18,7 @@ namespace GamificationPlatform.DTOs
         [Range(1, 100)]
         public int Points { get; set; } = 10;
 
-        [AllowedImage]
+        // Validate image references against the database and user ownership in the controller.
         public string? ImageUrl { get; set; }
 
         [Required]
