@@ -19,11 +19,7 @@
   gap: 20px;
 }
 
-.achievements-page .achievement-header h1,
-.achievements-page .achievement-header h2,
-.achievements-page .achievement-header h3,
-.achievements-page .achievement-header h4,
-.achievements-page .achievement-header h5 {
+.achievements-page .achievement-header h1 {
   color: #ffffff;
 }
 

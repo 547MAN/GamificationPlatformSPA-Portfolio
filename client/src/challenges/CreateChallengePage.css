@@ -3,12 +3,6 @@
   padding-top: 0 !important;
 }
 
-/* Space above and below the page heading */
-.create-challenge-page > h2 {
-  margin-top: 1.5rem !important;
-  margin-bottom: 20px !important;
-}
-
 .create-challenge-page .form-control,
 .create-challenge-page .form-select {
   background-color: #253154;

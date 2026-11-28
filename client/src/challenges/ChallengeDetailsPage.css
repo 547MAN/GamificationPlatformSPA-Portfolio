@@ -213,24 +213,6 @@
   border-color: #329778;
   color: #fff;
 }
-/* The management type button is styled separately from the hero badges:
-   outline appearance without Bootstrap's blue fill. */
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button {
-  --bs-btn-bg: transparent;
-  --bs-btn-hover-bg: transparent;
-  --bs-btn-active-bg: transparent;
-  --bs-btn-disabled-bg: transparent;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: normal;
-  border-radius: 8px;
-  background: transparent;
-  background-image: none;
-  box-shadow: none;
-  text-shadow: none;
-}
 /* Tables */
 .challenge-details-panel .table-responsive { max-width: 100%; }
 .challenge-details-panel .table {
@@ -308,23 +290,6 @@
   color: #d5f9e9;
 }
 
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-community {
-  background: transparent;
-  border-color: rgba(192, 154, 255, 0.55);
-  color: #e0c8ff;
-  box-shadow: none;
-}
-
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:hover,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:focus,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:active {
-  background: transparent;
-  border-color: rgba(145, 173, 255, 0.55);
-  color: #c8d6ff;
-  box-shadow: none;
-}
-
 /* Equal dimensions for Edit and Delete actions. */
 .challenge-details-page .challenge-details-panel .challenge-question-action {
   display: inline-flex;
@@ -336,10 +301,3 @@
   white-space: nowrap;
 }
 
-/* Community button hover */
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-community:hover {
-  background: #75439c;
-  border-color: #a77bda;
-  color: #ffffff;
-  box-shadow: none;
-}
