@@ -1,0 +1,231 @@
+# Gamification Platform for Course Learning
+
+## ITPE3200 Web Applications – Exam Project 2026H, Subapp 2
+
+Gamification Platform is a web application developed as part of the ITPE3200 Web Applications course.
+
+The purpose of the application is to turn course content into interactive challenges and quizzes. Users can create challenges, test their knowledge, receive scores, view previous attempts, earn achievements, and compare results through leaderboards.
+
+This is Subapp 2 of the exam project: a React single-page application (SPA) in `client/` that communicates with an ASP.NET Core Web API in `api/`. Subapp 1 (`GamificationPlatform`) is the same platform built as a server-rendered ASP.NET Core MVC application. The two subapps use separate SQLite databases.
+
+---
+
+## Test Accounts
+
+The application contains several dummy users that can be used to test the functionality of the application.
+
+All dummy users use the same password:
+
+```text
+Password123!
+```
+
+| Username | Email               | Role          |
+| -------- | ------------------- | ------------- |
+| admin    | admin@example.com   | Administrator |
+| Alice    | alice@example.com   | User          |
+| Bob      | bob@example.com     | User          |
+| Charlie  | charlie@example.com | User          |
+| Emma     | emma@example.com    | User          |
+| David    | david@example.com   | User          |
+
+The users Freya, George, Hannah, Isaac, Julia and Kevin are also seeded as normal users with the same password.
+
+The database is seeded with challenges, questions, attempts, and other test data so that the main functionality can be tested immediately after starting the application.
+
+> The accounts above are dummy accounts created for development and testing only.
+
+---
+
+## Technologies
+
+### API (`api/`)
+
+- .NET 10.0
+- ASP.NET Core Web API
+- ASP.NET Core Identity with JWT bearer authentication
+- Entity Framework Core
+- SQLite
+- Serilog
+
+### Client (`client/`)
+
+- React 19 with TypeScript
+- Vite
+- React Router
+- TanStack Query
+- React-Bootstrap and Bootstrap
+
+---
+
+## Running the Application
+
+### Requirements
+
+Make sure the following is installed:
+
+- .NET 10.0 SDK
+- Node.js 24 and npm
+
+### 1. Start the API
+
+From the `api` directory:
+
+```bash
+dotnet restore
+dotnet run --launch-profile http
+```
+
+The API listens on `http://localhost:5116`.
+
+In the Development environment, the API creates a new JWT signing key each time it starts, so no key needs to be configured. Users therefore have to log in again after the API restarts. Other environments must set `Jwt:Key` to a base64-encoded key of at least 32 random bytes.
+
+### 2. Start the client
+
+Open a second terminal in the `client` directory:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173` in a web browser. During development, Vite forwards requests for `/api`, `/images` and `/uploads` to the API, so no extra configuration is needed.
+
+The dummy accounts listed above can then be used to test the application's functionality.
+
+---
+
+## Main Features
+
+The application includes:
+
+- User registration and login with ASP.NET Core Identity and JWT tokens
+- User and administrator roles
+- Challenge creation, editing, and deletion
+- Question creation, editing, and deletion
+- Single-choice, multiple-choice and short-answer questions
+- Core and Community challenges
+- Draft and published challenges
+- Challenge ownership
+- Challenge time limits
+- Optional answer review after completion
+- Automatic quiz scoring
+- Challenge attempts and attempt history
+- Challenge leaderboards and a total leaderboard
+- Achievements with notifications, and a Hall of Fame
+- Image uploads, and default images managed by administrators
+- Search and filtering of challenges
+- Featured challenges on the home page
+- Authorization on both the server and the client
+- Logging with Serilog
+- Database storage using Entity Framework Core and SQLite
+
+---
+
+## User Roles
+
+The application supports two user roles.
+
+### User
+
+A normal user can:
+
+- Register and log in
+- View published challenges
+- Complete published challenges
+- View their previous attempts
+- View leaderboards and the Hall of Fame
+- Create their own challenges
+- Add and manage questions in their challenges
+- Edit and delete their own challenges
+- Publish and unpublish their own challenges
+- Upload and manage their own images
+- Earn achievements
+
+### Administrator
+
+An administrator has additional access and can:
+
+- View all users and their details
+- View users' challenge history and completed attempts
+- View all questions
+- Manage challenges created by other users
+- Create Core challenges
+- Manage achievements and default images
+
+---
+
+## Project Structure
+
+### API
+
+The API follows the same layered structure as Subapp 1:
+
+- `Models` – the entity classes
+- `DAL` – the database context, the seeding, and the repositories. Controllers use injected repository interfaces, and the repositories use Entity Framework Core for asynchronous queries.
+- `Services` – `ImageService`, which validates and stores images, and `AchievementService`, which checks and awards achievements
+- `DTOs` – the data transfer objects that the API receives and returns. Entities are never sent directly to the client.
+- `Validation` – custom validation attributes
+- `Controllers` – the API endpoints:
+  - `AuthController` – registration and login (`api/auth`)
+  - `ChallengesController` – challenges and publishing (`api/challenges`)
+  - `QuestionsController` – questions in a challenge (`api/challenges/{challengeId}/questions`)
+  - `QuizController` – taking quizzes, submitting answers, and viewing attempts (`api/quiz`)
+  - `LeaderboardController` – challenge leaderboards and the total leaderboard (`api/leaderboard`)
+  - `AchievementController` – achievement progress and management (`api/achievements`)
+  - `AchievementNotificationController` – unseen achievement notifications (`api/achievement-notifications`)
+  - `HallOfFameController` – the Hall of Fame (`api/hall-of-fame`)
+  - `UserImageController` – user images and default images (`api/images`)
+  - `UserController` – the user list and user details for administrators (`api/users`)
+
+### Client
+
+The client is organised by feature, with a folder for each area such as `challenges`, `questions`, `quiz`, `leaderboard`, `achievements`, `halloffame`, `images`, `users`, `auth`, and `home`.
+
+HTTP requests are kept in a separate service layer in `client/src/services`, so the components do not call `fetch` directly. `ApiClient` adds the JWT token to each request and turns error responses into readable messages, and each feature has its own service, such as `ChallengeService` and `QuizService`.
+
+Shared components such as the navigation menu, page messages, and the access denied and not found pages are in `client/src/shared`. The TypeScript types for the API data are in `client/src/types`.
+
+---
+
+## Database
+
+The API uses SQLite together with Entity Framework Core.
+
+The database contains relationships between users, challenges, questions, answer options, challenge attempts, submitted answers, achievements, and images.
+
+### Database Seeding
+
+When the API starts in the Development environment, the database is deleted, recreated, and seeded with test data. This ensures that the same test data is available every time the API is started. Changes made while testing are therefore removed when the API restarts.
+
+---
+
+## Validation, Error Handling and Logging
+
+Forms are validated in the client before they are sent, with messages next to the fields. The API validates all input again on the server, using data annotations on the DTOs and checks in the controllers. Server validation errors are returned as problem details, and the client shows their messages in the form.
+
+The client shows a message when a request fails, for example when the API is not running, instead of crashing the page. Authorization is checked in the API, and the client hides or protects pages the user is not allowed to see.
+
+Serilog records controller events, database failures, and HTTP requests in the console and in log files under `api/Logs/`.
+
+GitHub Actions builds the API in Release configuration, installs the npm dependencies, builds the client, and runs ESLint.
+
+---
+
+## External Code and Inspiration
+
+The project was developed as part of the ITPE3200 Web Applications course.
+
+Course examples, documentation, and external resources have been used as references and inspiration during development.
+
+AI tools have been used as assistance for explanations, debugging, code suggestions, and refactoring during development.
+
+All code has been reviewed and adapted to the structure and requirements of this project.
+
+---
+
+## Project Status
+
+This is the final exam version of Subapp 2.
+
+The application has the same functionality as Subapp 1, built as a single-page application with a separate Web API.
