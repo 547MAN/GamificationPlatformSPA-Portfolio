@@ -97,7 +97,7 @@ const MyImagesPage = () => {
         setErrorMessage('This image is used by questions. Replace it in the questions below before deleting it.')
         return
       }
-      // The confirmation page shows the affected challenge covers, as in Subapp 1.
+      // The confirmation page shows the affected challenge covers.
       navigate(withReturnUrl(`/user-images/${id}/delete`, '/my-images'))
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Could not check image usage.')

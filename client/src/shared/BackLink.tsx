@@ -7,7 +7,7 @@ interface BackLinkProps {
   className?: string
 }
 
-// "Back" returns to the page the user came from, as in Subapp 1.
+// "Back" returns to the page the user came from.
 const BackLink = ({ fallback, className }: BackLinkProps) => {
   const navigate = useNavigate()
   const location = useLocation()

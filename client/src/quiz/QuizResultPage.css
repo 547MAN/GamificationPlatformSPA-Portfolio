@@ -1,6 +1,6 @@
 /* Quiz Result and Attempt Details */
 .quiz-result-page {
-  /* Subapp 1 gets the 1rem margin from the navbar (mb-3). */
+  /* Space between the navbar and the page. */
   margin-top: 1rem;
   /* Vertical only, so the container keeps its side padding. */
   padding-top: 24px;

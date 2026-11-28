@@ -29,7 +29,7 @@ const EditForm = ({ challenge }: EditFormProps) => {
   const queryClient = useQueryClient()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // Return to the page the user came from, as in Subapp 1. My Challenges is the default.
+  // Return to the page the user came from. My Challenges is the default.
   const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
 
   // The question overview starts closed so the form and its buttons come first.
@@ -207,7 +207,7 @@ const EditForm = ({ challenge }: EditFormProps) => {
     if (!title.trim()) errors.title = 'Challenge title is required.'
     if (!description.trim()) errors.description = 'Description is required.'
 
-    // An empty image selection falls back to Question 1, as in Subapp 1.
+    // An empty image selection falls back to Question 1.
     if (imageCategory === 'upload' && imageFile) {
       if (imageFile.size > 5 * 1024 * 1024) {
         errors.image = 'The image must be 5 MB or smaller.'

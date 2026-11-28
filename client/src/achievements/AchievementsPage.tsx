@@ -16,7 +16,7 @@ interface AchievementsPageProps {
 const AchievementsPage = ({ userId }: AchievementsPageProps) => {
   const isPublic = userId !== undefined
   const { user } = useAuth()
-  // Admins have no personal achievements; Subapp 1 sends them to Achievement Management.
+  // Admins have no personal achievements, so they are sent to Achievement Management.
   const redirectAdmin = !isPublic && (user?.roles.includes('Admin') ?? false)
 
   const { data, isPending, isError, error } = useQuery({

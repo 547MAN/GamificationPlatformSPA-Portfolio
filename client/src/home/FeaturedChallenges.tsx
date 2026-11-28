@@ -61,7 +61,7 @@ const FeaturedChallenges = ({ challenges }: FeaturedChallengesProps) => {
     <div className="featured-challenges">
       <h2 className="featured-challenges-title">Featured Challenges</h2>
 
-      {/* Bootstrap's carousel, as in Subapp 1. Rotation pauses while the mouse
+      {/* Bootstrap's carousel. Rotation pauses while the mouse
           or keyboard focus is inside, so users can read and use the links. */}
       <Carousel
         className="featured-carousel"

@@ -1,5 +1,4 @@
 
-using System.Text;
 using System.Security.Cryptography;
 using GamificationPlatform.DAL;
 using GamificationPlatform.Models;
@@ -16,7 +15,7 @@ using Microsoft.AspNetCore.Mvc;
 var builder = WebApplication.CreateBuilder(args);
 
 // Keep API logs in the API project's Logs directory, regardless of the
-// shell's current working directory. Like Subapp 1, create one file per run.
+// shell's current working directory. Each run gets its own log file.
 var logsDirectory = Path.Combine(builder.Environment.ContentRootPath, "Logs");
 Directory.CreateDirectory(logsDirectory);
 var logFileName = Path.Combine(
@@ -135,6 +134,7 @@ builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
 builder.Services.AddScoped<IUserImageRepository, UserImageRepository>();
+builder.Services.AddScoped<IDefaultImageRepository, DefaultImageRepository>();
 
 // Register business services.
 builder.Services.AddScoped<IAchievementService, AchievementService>();
@@ -208,7 +208,8 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Development-only demo reset: DBInit deletes, migrates and reseeds the SQLite database.\n// All local Development data is lost on each API restart; see examiner setup guide.
+// Development-only demo reset: DBInit deletes, migrates and reseeds the SQLite database.
+// All local Development data is lost on each API restart; see examiner setup guide.
 if (app.Environment.IsDevelopment())
 {
     await DBInit.SeedAsync(app);

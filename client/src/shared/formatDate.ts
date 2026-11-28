@@ -1,4 +1,4 @@
-// Dates in the same fixed formats as Subapp 1 ("dd.MM.yyyy" and "dd.MM.yyyy HH:mm"),
+// Dates in fixed formats ("dd.MM.yyyy" and "dd.MM.yyyy HH:mm"),
 // independent of the browser's locale.
 const pad = (value: number) => String(value).padStart(2, '0')
 

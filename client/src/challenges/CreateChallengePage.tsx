@@ -25,7 +25,7 @@ const CreateChallengePage = () => {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [timeLimit, setTimeLimit] = useState('')
-  // Subapp 1 (Challenge model) turns this on by default.
+  // On by default, as in the Challenge model.
   const [showAnswers, setShowAnswers] = useState(true)
   const [imageCategory, setImageCategory] = useState<ImageCategory>('default')
   const [imageUrl, setImageUrl] = useState('')
@@ -75,9 +75,9 @@ const CreateChallengePage = () => {
     queryFn: ImageService.getDefaultImages,
   })
 
-  // Use the same fallback as the MVC form and API when no image is selected.
+  // Use the same fallback as the API when no image is selected.
   const fallbackImageUrl = defaultImagesQuery.data?.find(
-    (image) => image.name === 'Question 1'
+    (image) => image.name === 'Question 1' || image.imageUrl === '/images/Question_1.png'
   )?.imageUrl ?? ''
   const selectedImageUrl = imageUrl || fallbackImageUrl
 

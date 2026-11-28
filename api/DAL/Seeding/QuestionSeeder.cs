@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using GamificationPlatform.Models;
 
 namespace GamificationPlatform.DAL

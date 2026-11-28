@@ -184,7 +184,7 @@ const AchievementNotifications = () => {
   if (!queue.length) return null
 
   const active = queue.slice(0, Math.min(visibleCount, wide ? 3 : 1))
-  // Newest on top, as in Subapp 1: older notices move down and close from the bottom.
+  // Newest on top: older notices move down and close from the bottom.
   const shown = [...active].reverse()
 
   return (

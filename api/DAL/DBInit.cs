@@ -42,14 +42,14 @@ namespace GamificationPlatform.DAL
 
             logger.LogInformation("Development database seeding started.");
 
-            await UserSeeder.SeedAsync(context, userManager, roleManager);
+            await UserSeeder.SeedAsync(userManager, roleManager);
 
             AchievementSeeder.Seed(context);
             ChallengeSeeder.Seed(context);
             QuestionSeeder.Seed(context);
             AttemptSeeder.Seed(context);
 
-            await ActivitySeeder.SeedAsync(context, userManager);
+            await ActivitySeeder.SeedAsync(context);
 
             // Calculate achievements after all demo activity is created.
             await achievementService.CheckAchievementsForAllUsersAsync();

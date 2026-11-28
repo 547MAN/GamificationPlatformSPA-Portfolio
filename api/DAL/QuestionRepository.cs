@@ -1,6 +1,5 @@
 
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using GamificationPlatform.Models;
 
 namespace GamificationPlatform.DAL
@@ -37,6 +36,32 @@ namespace GamificationPlatform.DAL
                     ex,
                     "Database operation {Operation} failed in {Repository}.",
                     nameof(GetAllQuestionsAsync),
+                    nameof(QuestionRepository));
+
+                // Preserve the failure and its original stack trace.
+                throw;
+            }
+        }
+
+        // Returns the questions that use this image, with their challenge,
+        // ordered by challenge title.
+        public async Task<List<Question>> GetQuestionsByImageUrlAsync(
+            string imageUrl)
+        {
+            try
+            {
+                return await _challengeDbContext.Questions
+                    .Include(q => q.Challenge)
+                    .Where(q => q.ImageUrl == imageUrl)
+                    .OrderBy(q => q.Challenge.Title)
+                    .ToListAsync();
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogError(
+                    ex,
+                    "Database operation {Operation} failed in {Repository}.",
+                    nameof(GetQuestionsByImageUrlAsync),
                     nameof(QuestionRepository));
 
                 // Preserve the failure and its original stack trace.

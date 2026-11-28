@@ -4,7 +4,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSafeReturnUrl } from '../shared/returnUrl'
 import { useAuth } from '../auth/AuthContext'
 import ChallengeService from '../services/ChallengeService'
-import '../questions/QuestionFormPage.css'
 import usePageTitle from '../shared/usePageTitle'
 import { getImageUrl } from '../shared/imageUrl'
 
@@ -18,7 +17,7 @@ const DeleteChallengePage = () => {
   const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
 
-  // Admin user details sends a returnUrl; My Challenges is the default, as in Subapp 1.
+  // Admin user details sends a returnUrl; My Challenges is the default.
   const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
 
   const { data: challenge, isPending, isError } = useQuery({

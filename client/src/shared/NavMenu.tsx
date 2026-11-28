@@ -44,7 +44,7 @@ const NavMenu = () => {
     openLoginAfterRegistration(username)
   }
 
-  // Go to the home page as Subapp 1 does. React Router runs navigation as a
+  // Go to the home page after logout. React Router runs navigation as a
   // transition, so logout runs in one too: React then renders both together.
   // Otherwise a protected page would see the logged-out user first and send
   // them to the login page, and the next user to log in would land there.
@@ -283,7 +283,7 @@ const NavMenu = () => {
 
         </Offcanvas.Body>
 
-        {/* Footer sits outside the body so it spans the full sidebar width, as in Subapp 1. */}
+        {/* Footer sits outside the body so it spans the full sidebar width. */}
         <div className="site-sidebar-footer">
           <Nav.Link
             as={NavLink}

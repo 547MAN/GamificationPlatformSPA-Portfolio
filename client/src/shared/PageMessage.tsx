@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Alert } from 'react-bootstrap'
 
-// A success or error message shown at the top of a page after an action,
-// like _FeedbackMessages in Subapp 1. A new message replaces the previous one.
+// A success or error message shown at the top of a page after an action.
+// A new message replaces the previous one.
 export type PageMessageState = {
   variant: 'success' | 'danger'
   text: string

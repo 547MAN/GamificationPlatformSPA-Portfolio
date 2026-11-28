@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react'
 
-// Same behaviour as navbar-reveal.js in Subapp 1: hide the navbar while scrolling
-// down and show it again when the user scrolls up or moves the mouse to the top.
+// Hides the navbar while scrolling down and shows it again when the user scrolls
+// up or moves the mouse to the top.
 // Keyboard focus is handled in CSS with :focus-within.
 const useNavbarReveal = (headerRef: RefObject<HTMLElement | null>) => {
   const [hidden, setHidden] = useState(false)

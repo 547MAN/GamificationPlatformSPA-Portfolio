@@ -38,7 +38,7 @@ const EditForm = ({ question, challengeTitle }: EditFormProps) => {
   const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
 
-  // Return to the page the user came from, as in Subapp 1.
+  // Return to the page the user came from.
   const returnUrl = getSafeReturnUrl(searchParams.get('returnUrl'))
 
   const challengeId = question.challengeId
@@ -205,7 +205,7 @@ const EditForm = ({ question, challengeTitle }: EditFormProps) => {
     onSuccess: async (changed) => {
       const target = returnUrl ?? `/challenges/${challengeId}?showQuestions=true`
 
-      // An unchanged save leaves the form as well, as in Subapp 1.
+      // An unchanged save leaves the form as well.
       if (!changed) {
         navigate(target, { state: { successMessage: 'No changes were made.' } })
         return

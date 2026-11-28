@@ -37,7 +37,6 @@ const AdminAchievementsPage = () => {
         : AdminAchievementService.publish(id),
 
     onSuccess: async (_result, { isActive }) => {
-      // Same messages as Subapp 1.
       setPageMessage({
         variant: 'success',
         text: isActive

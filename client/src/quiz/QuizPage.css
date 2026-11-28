@@ -1,8 +1,8 @@
 
-/* Matches Subapp 1 quiz.css */
+/* Take Challenge page */
 
 .quiz-page.quiz-take-page {
-  /* Subapp 1 gets the 1rem margin from the navbar (mb-3). */
+  /* Space between the navbar and the page. */
   margin-top: 1rem;
   padding-top: 24px;
   padding-bottom: 60px;

@@ -10,6 +10,11 @@ namespace GamificationPlatform.DAL
         // Returns all questions together with their challenge.
         Task<List<Question>> GetAllQuestionsAsync();
 
+        // Returns the questions that use this image, with their challenge,
+        // ordered by challenge title.
+        Task<List<Question>> GetQuestionsByImageUrlAsync(
+            string imageUrl);
+
         // Returns a question by its id.
         Task<Question?> GetQuestionByIdAsync(
             int id);

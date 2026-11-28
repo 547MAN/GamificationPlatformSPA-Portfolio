@@ -48,7 +48,7 @@ const ChallengeDetailsPage = () => {
   const challengeId = Number(id)
   const validId = Number.isInteger(challengeId) && challengeId > 0
 
-  // Pages opened from here return to this page afterwards, as in Subapp 1.
+  // Pages opened from here return to this page afterwards.
   const currentUrl = `${location.pathname}${location.search}`
   const questionReturnUrl =
     `/challenges/${challengeId}?showQuestions=true${fromMyChallenges ? '&fromMyChallenges=true' : ''}`
@@ -141,7 +141,6 @@ const ChallengeDetailsPage = () => {
   const handleManagementAction = (action: ManagementAction) => {
     if (!challenge || managementMutation.isPending) return
 
-    // Same messages as Subapp 1.
     const successMessages: Record<ManagementAction, string> = {
       publish: 'Challenge published successfully.',
       unpublish: 'Challenge unpublished successfully.',

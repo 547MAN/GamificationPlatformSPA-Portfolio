@@ -65,42 +65,6 @@
   --bs-btn-border-color: #91efc4;
 }
 
-/* Keep action buttons dark by default, with no Bootstrap fill or gradient. */
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-community {
-  background: transparent;
-  background-image: none;
-  border-color: rgba(192, 154, 255, 0.55);
-  color: #e0c8ff;
-  box-shadow: none;
-}
-
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-core {
-  background: transparent;
-  background-image: none;
-  border-color: rgba(145, 173, 255, 0.55);
-  color: #c8d6ff;
-  box-shadow: none;
-}
-
-/* Hover colors apply only while hovering or keyboard focusing. */
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-community:hover,
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-community:focus-visible {
-  background: #75439c;
-  background-image: none;
-  border-color: #a77bda;
-  color: #ffffff;
-  box-shadow: none;
-}
-
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-core:hover,
-.my-challenges-page .my-challenges-actions .btn.my-challenges-type-button.featured-badge-core:focus-visible {
-  background: #3159a6;
-  background-image: none;
-  border-color: #91adff;
-  color: #ffffff;
-  box-shadow: none;
-}
-
 /* Create New Challenge */
 .my-challenges-page .btn-primary {
   background: linear-gradient(135deg, #3d65d9, #7957d8);

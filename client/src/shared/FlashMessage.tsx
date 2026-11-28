@@ -5,8 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 // Navigation state used to pass a one-time message to the next page.
 export type FlashState = { successMessage?: string } | null
 
-// Shows a success message passed through navigation state, like TempData
-// and _FeedbackMessages in Subapp 1.
+// Shows a one-time success message passed through navigation state.
 const FlashMessage = () => {
   const location = useLocation()
   const navigate = useNavigate()

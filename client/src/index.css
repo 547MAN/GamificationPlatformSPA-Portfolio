@@ -11,7 +11,7 @@ body {
   min-height: 100vh;
 }
 
-/* Shared colours matching Subapp 1 (site.css). */
+/* Shared colours */
 :root {
   --home-muted: #d1d9ee;
   --home-text: #ffffff;
@@ -40,7 +40,7 @@ html {
   color: var(--home-muted) !important;
 }
 
-/* Bootstrap's form help text is dark grey; Subapp 1 uses form-text with text-muted. */
+/* Bootstrap's grey help text is too dark on the dark background. */
 .form-text {
   color: var(--home-muted);
 }
@@ -106,7 +106,7 @@ html {
   box-shadow: 0 0 0 2px var(--focus-ring) !important;
 }
 
-/* Secondary buttons matching Subapp 1 (Bootstrap's grey is replaced by dark blue). */
+/* Secondary buttons: dark blue instead of Bootstrap's grey */
 .btn-secondary {
   background: #303b65;
   border-color: #56669b;
@@ -119,14 +119,14 @@ html {
   color: #ffffff;
 }
 
-/* Outline buttons matching Subapp 1. */
+/* Outline buttons */
 .btn-outline-primary {
   border-color: #91adff;
   color: #b8c8ff;
 }
 
-/* Hover, click and open state: solid blue, as Bootstrap shows when pressed in Subapp 1.
-   Same pattern as Edit (yellow), Delete (red) and Publish (green). */
+/* Hover, click and open menu: Bootstrap's solid blue with white text, the same
+   fill-on-hover pattern as Edit (yellow), Delete (red) and Publish (green). */
 .btn-outline-primary:hover,
 .btn-outline-primary:active,
 .btn.btn-outline-primary[aria-expanded="true"] {
@@ -215,7 +215,7 @@ html {
   --bs-btn-close-hover-opacity: 1;
 }
 
-/* Field errors match Subapp 1: readable red text at normal size and no icon in the field.
+/* Field errors: readable red text at normal size and no icon in the field.
    Bootstrap's default red (#dc3545) is too dark against the dark background. */
 :root {
   --bs-form-invalid-color: var(--text-error);
@@ -267,14 +267,14 @@ html {
 
 /* Alert colours live in auth/AuthStyles.css, which loads after this file. */
 
-/* All create, edit and delete form pages share one centred width (Subapp 1: .management-page). */
+/* All create, edit and delete form pages share one centred width. */
 .management-page {
-  /* 960px of content plus the Bootstrap container's 12px side padding, as in Subapp 1. */
+  /* 960px of content plus the Bootstrap container's 12px side padding. */
   max-width: calc(960px + var(--bs-gutter-x, 1.5rem));
   margin-inline: auto;
 }
 
-/* Form page cards, matching Subapp 1 (site.css .card and challenge-management.css). */
+/* Form page cards */
 .management-page .card {
   --bs-card-bg: var(--content-card-bg);
   --bs-card-color: var(--home-text);

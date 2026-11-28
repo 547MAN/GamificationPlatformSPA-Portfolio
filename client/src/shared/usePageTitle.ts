@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-// Sets the browser tab title in the same format as Subapp 1's _Layout:
+// Sets the browser tab title in the format:
 // "<page title> - Learning Challenge Hub". Screen readers announce it when a page opens.
 const usePageTitle = (title: string | null | undefined) => {
   useEffect(() => {

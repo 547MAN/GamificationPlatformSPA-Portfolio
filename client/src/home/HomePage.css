@@ -6,7 +6,7 @@
   --content-card-border: rgba(125, 151, 230, 0.55);
   --primary-gradient: linear-gradient(135deg, #3d65d9, #7957d8);
   --primary-gradient-hover: linear-gradient(135deg, #4269dc, #7d5bdb);
-  /* Subapp 1 gets this 1rem from the navbar's bottom margin (mb-3). */
+  /* Space between the navbar and the page. */
   margin-top: 1rem;
 }
 
@@ -163,6 +163,7 @@
   justify-content: center;
   min-width: 0;
   padding: 34px 36px;
+  background-color: #121a36;
 }
 
 .home-page .featured-challenge-badges {
@@ -658,13 +659,5 @@
   background-color: #121a36;
   background-image: none;
   opacity: 1;
-}
-
-.home-page .featured-challenge-content {
-  background-color: #121a36;
-}
-
-.home-page .featured-challenge-image {
-  background-color: #0c1230;
 }
 

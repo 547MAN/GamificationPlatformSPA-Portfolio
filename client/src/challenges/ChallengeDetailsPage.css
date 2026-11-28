@@ -1,4 +1,4 @@
-/* Challenge Details - Subapp 1 styling adapted for React-Bootstrap */
+/* Challenge Details */
 .challenge-details-page {
   --home-muted: #d1d9ee;
   --home-blue: #91adff;
@@ -6,7 +6,7 @@
   --content-card-border: rgba(125, 151, 230, 0.55);
   --primary-gradient: linear-gradient(135deg, #3d65d9, #7957d8);
   --primary-gradient-hover: linear-gradient(135deg, #4269dc, #7d5bdb);
-  /* Subapp 1 gets the 1rem margin from the navbar (mb-3). */
+  /* Space between the navbar and the page. */
   margin-top: 1rem;
   /* Vertical only, so the container keeps its side padding. */
   padding-top: 28px;
@@ -62,6 +62,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 20px;
 }
 .challenge-details-page .featured-badge {
   display: inline-flex;
@@ -137,7 +138,7 @@
   align-items: center;
 }
 
-/* Different button paddings are intentional in Subapp 1. */
+/* The Start Challenge button is intentionally larger than the other buttons. */
 .challenge-details-page .featured-challenge-button {
   padding: 13px 27px;
   border: 1px solid #6d83ff;
@@ -166,7 +167,7 @@
   font-size: 0.875rem;
 }
 
-/* Buttons from Subapp 1 site.css */
+/* Buttons */
 .challenge-details-page .btn-primary {
   background: var(--primary-gradient);
   border-color: #6d83ff;
@@ -212,26 +213,7 @@
   border-color: #329778;
   color: #fff;
 }
-/* The management type button is styled separately from the hero badges. */
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button {
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: normal;
-  border-radius: 8px;
-}
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-community {
-  border-color: rgba(192, 154, 255, 0.55);
-  background: rgba(123, 78, 201, 0.25);
-  color: #e0c8ff;
-}
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core {
-  border-color: rgba(145, 173, 255, 0.55);
-  background: rgba(67, 106, 230, 0.25);
-  color: #c8d6ff;
-}
-/* Tables from Subapp 1 site.css */
+/* Tables */
 .challenge-details-panel .table-responsive { max-width: 100%; }
 .challenge-details-panel .table {
   --bs-table-bg: transparent;
@@ -251,7 +233,6 @@
 .challenge-details-panel .table th { vertical-align: middle; }
 .challenge-details-panel .table a:not(.btn) { color: #a9bfff; }
 .challenge-details-panel .table a:not(.btn):hover { color: #d0dcff; }
-/* Keep native Bootstrap .btn-sm dimensions; avoid custom min-width. */
 
 /* Notices */
 .challenge-details-notice {
@@ -299,12 +280,7 @@
 }
 
 
-/* Match spacing between badge and title in Subapp 1 */
-.challenge-details-page .featured-challenge-badges {
-  margin-bottom: 20px;
-}
-
-/* Match Subapp 1 success alerts, overriding Bootstrap variables. */
+/* Dark green success alerts, overriding Bootstrap's variables. */
 .challenge-details-page .alert-success {
   --bs-alert-bg: #163d32;
   --bs-alert-border-color: #278b68;
@@ -312,35 +288,6 @@
   background-color: #163d32;
   border-color: #278b68;
   color: #d5f9e9;
-}
-
-/* Management type buttons: outline appearance without Bootstrap's blue fill. */
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button {
-  --bs-btn-bg: transparent;
-  --bs-btn-hover-bg: transparent;
-  --bs-btn-active-bg: transparent;
-  --bs-btn-disabled-bg: transparent;
-  background: transparent;
-  background-image: none;
-  box-shadow: none;
-  text-shadow: none;
-}
-
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-community {
-  background: transparent;
-  border-color: rgba(192, 154, 255, 0.55);
-  color: #e0c8ff;
-  box-shadow: none;
-}
-
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:hover,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:focus,
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-core:active {
-  background: transparent;
-  border-color: rgba(145, 173, 255, 0.55);
-  color: #c8d6ff;
-  box-shadow: none;
 }
 
 /* Equal dimensions for Edit and Delete actions. */
@@ -354,10 +301,3 @@
   white-space: nowrap;
 }
 
-/* Community button hover */
-.challenge-details-page .challenge-details-panel .btn.my-challenges-type-button.featured-badge-community:hover {
-  background: #75439c;
-  border-color: #a77bda;
-  color: #ffffff;
-  box-shadow: none;
-}

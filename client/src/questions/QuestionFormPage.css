@@ -1,9 +1,6 @@
+/* 300px wide; the height follows the image (form pages set height: auto on images). */
 .question-image-preview {
   display: block;
-  max-width: 250px;
-  max-height: 250px;
-  width: auto;
-  height: auto;
+  width: 300px;
   object-fit: contain;
-  border-radius: 6px;
 }

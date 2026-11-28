@@ -470,7 +470,7 @@ namespace GamificationPlatform.Controllers
             return ModelState.IsValid;
         }
 
-        // Mirror MVC change detection, including line-ending normalization and trimmed answers.
+        // Compares saved values, ignoring line-ending differences and spaces around answers.
         private static bool HasQuestionChanges(Question question, QuestionSaveDTO dto)
         {
             static string Normalize(string? text) => (text ?? string.Empty).ReplaceLineEndings("\n");
