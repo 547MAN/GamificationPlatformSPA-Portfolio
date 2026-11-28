@@ -1,4 +1,5 @@
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -32,7 +33,7 @@ namespace GamificationPlatform.Controllers
             var activeAchievements = (await _achievementRepository.GetActiveAsync()).ToList();
             int maxPoints = activeAchievements.Where(a => !a.IsGoal).Sum(a => a.Points);
 
-            var entries = new List<HallOfFameEntry>();
+            var entries = new List<HallOfFameEntryDTO>();
             foreach (var user in users)
             {
                 if (await _userManager.IsInRoleAsync(user, "Admin"))
@@ -46,7 +47,7 @@ namespace GamificationPlatform.Controllers
                     .Sum(ua => ua.Achievement.Points);
                 var milestone = GetMilestone(points, maxPoints);
 
-                entries.Add(new HallOfFameEntry
+                entries.Add(new HallOfFameEntryDTO
                 {
                     UserId = user.Id,
                     Username = user.UserName ?? "",
@@ -73,7 +74,7 @@ namespace GamificationPlatform.Controllers
             }
 
             _logger.LogInformation("Hall of Fame viewed.");
-            return Ok(new { Users = entries });
+            return Ok(new HallOfFameDTO { Users = entries });
         }
 
         // Public achievement profile for a non-admin user.
@@ -101,29 +102,29 @@ namespace GamificationPlatform.Controllers
             var milestone = CalculateMilestone(totalPoints, maxPoints);
 
             _logger.LogInformation("Public achievements viewed for user {UserId}.", id);
-            return Ok(new
+            return Ok(new AchievementProgressDTO
             {
                 Username = user.UserName ?? "",
                 TotalPoints = totalPoints,
                 MaxPoints = maxPoints,
                 UnlockedCount = unlocked.Count,
                 TotalAchievements = achievements.Count,
-                milestone.MilestoneName,
-                milestone.MilestoneIcon,
-                milestone.MilestoneMessage,
-                milestone.CurrentMilestonePoints,
-                milestone.NextMilestonePoints,
-                milestone.ProgressPercent,
+                MilestoneName = milestone.MilestoneName,
+                MilestoneIcon = milestone.MilestoneIcon,
+                MilestoneMessage = milestone.MilestoneMessage,
+                CurrentMilestonePoints = milestone.CurrentMilestonePoints,
+                NextMilestonePoints = milestone.NextMilestonePoints,
+                ProgressPercent = milestone.ProgressPercent,
                 Achievements = achievements.Select(a =>
                 {
                     unlockedById.TryGetValue(a.AchievementId, out var ua);
-                    return new
+                    return new AchievementStatusDTO
                     {
-                        a.AchievementId,
-                        a.Name,
-                        a.Description,
-                        a.Points,
-                        a.IsGoal,
+                        AchievementId = a.AchievementId,
+                        Name = a.Name,
+                        Description = a.Description,
+                        Points = a.Points,
+                        IsGoal = a.IsGoal,
                         IsUnlocked = ua != null,
                         UnlockedAt = ua?.UnlockedAt
                     };
@@ -224,17 +225,6 @@ namespace GamificationPlatform.Controllers
             public int CurrentMilestonePoints { get; set; }
             public int NextMilestonePoints { get; set; }
             public int ProgressPercent { get; set; }
-        }
-
-        private sealed class HallOfFameEntry
-        {
-            public int Rank { get; set; }
-            public int UserId { get; set; }
-            public string Username { get; set; } = "";
-            public string MilestoneName { get; set; } = "";
-            public string MilestoneIcon { get; set; } = "";
-            public int AchievementCount { get; set; }
-            public int AchievementPoints { get; set; }
         }
     }
 }

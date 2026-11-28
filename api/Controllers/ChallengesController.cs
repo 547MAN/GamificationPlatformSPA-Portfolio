@@ -190,13 +190,13 @@ namespace GamificationPlatform.Controllers
                 .OrderByDescending(a =>
                     a.ChallengeAttemptId == best!.ChallengeAttemptId)
                 .ThenByDescending(a => a.CompletedAt)
-                .Select(a => new
+                .Select(a => new ChallengeAttemptDTO
                 {
-                    a.ChallengeAttemptId,
+                    ChallengeAttemptId = a.ChallengeAttemptId,
                     AttemptNumber = attemptNumbers[a.ChallengeAttemptId],
-                    a.Score,
-                    a.StartedAt,
-                    a.CompletedAt,
+                    Score = a.Score,
+                    StartedAt = a.StartedAt,
+                    CompletedAt = a.CompletedAt,
                     TimeUsedSeconds = a.CompletedAt.HasValue
                         ? Math.Max(
                             0,
@@ -211,7 +211,7 @@ namespace GamificationPlatform.Controllers
                 })
                 .ToList();
 
-            return Ok(new
+            return Ok(new ChallengeAttemptsDTO
             {
                 ChallengeId = id,
                 MaxPoints =

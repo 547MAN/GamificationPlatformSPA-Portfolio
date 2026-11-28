@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using GamificationPlatform.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -41,13 +42,7 @@ namespace GamificationPlatform.Controllers
         {
             var images = await _imageService.GetDefaultImagesAsync();
 
-            return Ok(images.Select(image => new
-            {
-                image.DefaultImageId,
-                image.Name,
-                image.FileName,
-                image.ImageUrl
-            }));
+            return Ok(images.Select(ToDefaultImageDTO));
         }
 
         [HttpGet("mine")]
@@ -60,11 +55,11 @@ namespace GamificationPlatform.Controllers
 
             var images = await _imageService.GetUserImagesAsync(userId);
 
-            return Ok(images.Select(image => new
+            return Ok(images.Select(image => new UserImageDTO
             {
-                image.UserImageId,
-                image.FileName,
-                image.ImageUrl
+                UserImageId = image.UserImageId,
+                FileName = image.FileName,
+                ImageUrl = image.ImageUrl
             }));
         }
 
@@ -95,9 +90,9 @@ namespace GamificationPlatform.Controllers
                 userId,
                 result.ImageUrl);
 
-            return Ok(new
+            return Ok(new UploadedImageDTO
             {
-                result.ImageUrl
+                ImageUrl = result.ImageUrl!
             });
         }
 
@@ -202,23 +197,17 @@ namespace GamificationPlatform.Controllers
 
             var defaultImages = await _imageService.GetDefaultImagesAsync();
 
-            return Ok(new
+            return Ok(new AdminImagesDTO
             {
-                UserImages = userImages.Select(image => new
+                UserImages = userImages.Select(image => new AdminUserImageDTO
                 {
-                    image.UserImageId,
-                    image.UserId,
+                    UserImageId = image.UserImageId,
+                    UserId = image.UserId,
                     UserName = image.User?.UserName,
-                    image.FileName,
-                    image.ImageUrl
-                }),
-                DefaultImages = defaultImages.Select(image => new
-                {
-                    image.DefaultImageId,
-                    image.Name,
-                    image.FileName,
-                    image.ImageUrl
-                })
+                    FileName = image.FileName,
+                    ImageUrl = image.ImageUrl
+                }).ToList(),
+                DefaultImages = defaultImages.Select(ToDefaultImageDTO).ToList()
             });
         }
 
@@ -292,13 +281,7 @@ namespace GamificationPlatform.Controllers
                     "Admin uploaded default image {ImageId}.",
                     image.DefaultImageId);
 
-                return Ok(new
-                {
-                    image.DefaultImageId,
-                    image.Name,
-                    image.FileName,
-                    image.ImageUrl
-                });
+                return Ok(ToDefaultImageDTO(image));
             }
             catch (Exception ex)
             {
@@ -347,11 +330,11 @@ namespace GamificationPlatform.Controllers
             var image = await _context.DefaultImages.FindAsync(id);
             if (image == null) return NotFound();
             var fallback = await GetFallbackImageAsync();
-            return Ok(new
+            return Ok(new DefaultImageDeletionImpactDTO
             {
-                protectedFallback = fallback == null || image.DefaultImageId == fallback.DefaultImageId ||
+                ProtectedFallback = fallback == null || image.DefaultImageId == fallback.DefaultImageId ||
                     image.ImageUrl == "/images/Question_1.png",
-                impact = await BuildDeletionImpactAsync(image.ImageUrl, image.Name)
+                Impact = await BuildDeletionImpactAsync(image.ImageUrl, image.Name)
             });
         }
 
@@ -428,18 +411,26 @@ namespace GamificationPlatform.Controllers
             return NoContent();
         }
 
-        private async Task<object> BuildDeletionImpactAsync(string imageUrl, string imageName)
+        private async Task<ImageDeletionImpactDTO> BuildDeletionImpactAsync(string imageUrl, string imageName)
         {
             var challenges = await _context.Challenges
                 .Where(c => c.ImageUrl == imageUrl)
-                .Select(c => new { c.ChallengeId, c.Title })
+                .Select(c => new ImpactChallengeDTO { ChallengeId = c.ChallengeId, Title = c.Title })
                 .ToListAsync();
             var questions = await _context.Questions
                 .Where(q => q.ImageUrl == imageUrl)
-                .Select(q => new { q.QuestionId, q.ChallengeId, q.Title })
+                .Select(q => new ImpactQuestionDTO { QuestionId = q.QuestionId, ChallengeId = q.ChallengeId, Title = q.Title })
                 .ToListAsync();
-            return new { imageName, challenges, questions };
+            return new ImageDeletionImpactDTO { ImageName = imageName, Challenges = challenges, Questions = questions };
         }
+
+        private static DefaultImageDTO ToDefaultImageDTO(DefaultImage image) => new DefaultImageDTO
+        {
+            DefaultImageId = image.DefaultImageId,
+            Name = image.Name,
+            FileName = image.FileName,
+            ImageUrl = image.ImageUrl
+        };
 
         // Resolve the bundled fallback even when its display name was renamed.
         // Refuse deletion rather than leave broken image references if it is missing.

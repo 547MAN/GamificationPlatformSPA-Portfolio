@@ -67,14 +67,14 @@ namespace GamificationPlatform.Controllers
             var roles = await _userManager.GetRolesAsync(user);
 
             var createdChallenges = user.CreatedChallenges
-                .Select(challenge => new
+                .Select(challenge => new CreatedChallengeDTO
                 {
-                    challenge.ChallengeId,
-                    challenge.Title,
-                    challenge.Description,
-                    challenge.ImageUrl,
-                    challenge.IsPublished,
-                    challenge.IsCore,
+                    ChallengeId = challenge.ChallengeId,
+                    Title = challenge.Title,
+                    Description = challenge.Description,
+                    ImageUrl = challenge.ImageUrl,
+                    IsPublished = challenge.IsPublished,
+                    IsCore = challenge.IsCore,
                     Questions = challenge.Questions.Count,
                     MaxPoints = challenge.Questions.Sum(
                         question => question.Points)
@@ -90,7 +90,7 @@ namespace GamificationPlatform.Controllers
                         .ToList();
 
                     if (attempts.Count == 0)
-                        return null;
+                        return (UserChallengeHistoryDTO?)null;
 
                     var chronological = attempts
                         .OrderBy(attempt => attempt.CompletedAt)
@@ -106,9 +106,9 @@ namespace GamificationPlatform.Controllers
                             - attempt.StartedAt)
                         .First();
 
-                    return new
+                    return new UserChallengeHistoryDTO
                     {
-                        userChallenge.Challenge.ChallengeId,
+                        ChallengeId = userChallenge.Challenge.ChallengeId,
                         ChallengeTitle = userChallenge.Challenge.Title,
                         MaxPoints = userChallenge.Challenge.Questions.Sum(
                             question => question.Points),
@@ -124,15 +124,15 @@ namespace GamificationPlatform.Controllers
                                     : $"{Math.Round(duration.Value.TotalSeconds)} sec"
                                 : null;
 
-                            return new
+                            return new UserAttemptHistoryDTO
                             {
-                                attempt.ChallengeAttemptId,
+                                ChallengeAttemptId = attempt.ChallengeAttemptId,
 
                                 AttemptNumber = chronological.FindIndex(
                                     item => item.ChallengeAttemptId ==
                                         attempt.ChallengeAttemptId) + 1,
 
-                                attempt.Score,
+                                Score = attempt.Score,
                                 TimeUsed = timeUsed,
 
                                 CompletedAt = attempt.CompletedAt?
@@ -147,19 +147,19 @@ namespace GamificationPlatform.Controllers
                         }).ToList()
                     };
                 })
-                .Where(history => history != null)
+                .OfType<UserChallengeHistoryDTO>()
                 .ToList();
 
             _logger.LogInformation(
                 "Admin viewed details for user {UserId}.", id);
 
-            return Ok(new
+            return Ok(new AdminUserDetailsDTO
             {
-                User = new
+                User = new AdminUserInfoDTO
                 {
                     UserId = user.Id,
                     Username = user.UserName,
-                    user.Email,
+                    Email = user.Email,
                     Roles = roles
                 },
                 CreatedChallenges = createdChallenges,

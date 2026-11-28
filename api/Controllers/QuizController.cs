@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using GamificationPlatform.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -84,30 +85,31 @@ namespace GamificationPlatform.Controllers
                     userId, attempt.ChallengeAttemptId, challengeId);
             }
 
-            return Ok(new
+            return Ok(new QuizStartDTO
             {
-                challenge.ChallengeId,
-                challenge.Title,
-                challenge.Description,
-                challenge.TimeLimitMinutes,
+                ChallengeId = challenge.ChallengeId,
+                Title = challenge.Title,
+                Description = challenge.Description,
+                TimeLimitMinutes = challenge.TimeLimitMinutes,
                 ChallengeAttemptId = attempt.ChallengeAttemptId,
-                attempt.StartedAt,
-                Questions = challenge.Questions.Select(q => new
+                StartedAt = attempt.StartedAt,
+                Questions = challenge.Questions.Select(q => new QuizQuestionDTO
                 {
-                    q.QuestionId,
-                    q.Title,
-                    q.Description,
-                    q.QuestionType,
-                    q.ImageUrl,
-                    q.Points,
+                    QuestionId = q.QuestionId,
+                    Title = q.Title,
+                    Description = q.Description,
+                    QuestionType = q.QuestionType,
+                    ImageUrl = q.ImageUrl,
+                    Points = q.Points,
+                    // Short answer questions have no options to choose from.
                     Options = q.QuestionType == "ShortAnswer"
-                        ? Array.Empty<object>()
-                        : q.Options.Select(o => (object)new
+                        ? new List<QuizOptionDTO>()
+                        : q.Options.Select(o => new QuizOptionDTO
                         {
-                            o.QuestionOptionId,
-                            o.Text
-                        }).ToArray()
-                })
+                            QuestionOptionId = o.QuestionOptionId,
+                            Text = o.Text
+                        }).ToList()
+                }).ToList()
             });
         }
 
@@ -144,7 +146,7 @@ namespace GamificationPlatform.Controllers
                 .GetCompletedAttemptsAsync(userId, challengeId);
 
             if (attempts.Count == 0)
-                return Ok(Array.Empty<object>());
+                return Ok(new List<QuizAttemptHistoryDTO>());
 
             var chronologicalAttempts = attempts
                 .OrderBy(a => a.CompletedAt)
@@ -179,15 +181,15 @@ namespace GamificationPlatform.Controllers
                         ? $"{Math.Round(seconds / 60.0)} min"
                         : $"{seconds} sec";
 
-                    return new
+                    return new QuizAttemptHistoryDTO
                     {
-                        a.ChallengeAttemptId,
+                        ChallengeAttemptId = a.ChallengeAttemptId,
                         AttemptNumber = chronologicalAttempts.FindIndex(
                             item => item.ChallengeAttemptId == a.ChallengeAttemptId) + 1,
-                        a.Score,
+                        Score = a.Score,
                         TimeUsedSeconds = seconds,
                         TimeUsed = timeUsed,
-                        a.CompletedAt,
+                        CompletedAt = a.CompletedAt,
                         IsBest = a.ChallengeAttemptId == bestAttempt.ChallengeAttemptId,
                         IsLatest = a.ChallengeAttemptId == latestAttempt.ChallengeAttemptId
                     };
@@ -212,7 +214,7 @@ namespace GamificationPlatform.Controllers
                 await _attemptRepository
                     .GetUnfinishedAttemptAsync(userChallenge.UserChallengeId) != null;
 
-            return Ok(new { hasUnfinishedAttempt });
+            return Ok(new UnfinishedAttemptDTO { HasUnfinishedAttempt = hasUnfinishedAttempt });
         }
 
         [HttpGet("attempts/{id:int}")]
@@ -234,15 +236,15 @@ namespace GamificationPlatform.Controllers
             bool showAnswers = challenge.ShowAnswersAfterCompletion ||
                                challenge.CreatedByUserId == userId || isAdmin;
 
-            return Ok(new
+            return Ok(new AttemptDetailsDTO
             {
-                attempt.ChallengeAttemptId,
-                challenge.ChallengeId,
+                ChallengeAttemptId = attempt.ChallengeAttemptId,
+                ChallengeId = challenge.ChallengeId,
                 ChallengeTitle = challenge.Title,
-                attempt.Score,
+                Score = attempt.Score,
                 MaxPoints = challenge.Questions.Sum(q => q.Points),
-                attempt.StartedAt,
-                attempt.CompletedAt,
+                StartedAt = attempt.StartedAt,
+                CompletedAt = attempt.CompletedAt,
                 TimeUsedSeconds = attempt.CompletedAt.HasValue
                     ? Math.Max(0, (int)Math.Round(
                         (attempt.CompletedAt.Value - attempt.StartedAt).TotalSeconds))
@@ -255,14 +257,14 @@ namespace GamificationPlatform.Controllers
                         .Select(o => o.QuestionOptionId).ToList();
                     bool correct = IsCorrect(q, selectedIds, a.TextAnswer);
 
-                    return new
+                    return new AttemptAnswerDTO
                     {
-                        q.QuestionId,
+                        QuestionId = q.QuestionId,
                         QuestionTitle = q.Title,
                         QuestionDescription = q.Description,
-                        q.QuestionType,
-                        q.ImageUrl,
-                        q.Points,
+                        QuestionType = q.QuestionType,
+                        ImageUrl = q.ImageUrl,
+                        Points = q.Points,
                         IsCorrect = correct,
                         PointsEarned = correct ? q.Points : 0,
                         Explanation = showAnswers ? q.Explanation : null,
@@ -274,11 +276,11 @@ namespace GamificationPlatform.Controllers
                                 : q.Options.Where(x => x.IsCorrect).Select(x => x.Text).ToList()
                             : null,
                         Options = showAnswers
-                            ? q.Options.Select(o => new
+                            ? q.Options.Select(o => new AttemptOptionDTO
                             {
-                                o.QuestionOptionId,
-                                o.Text,
-                                o.IsCorrect,
+                                QuestionOptionId = o.QuestionOptionId,
+                                Text = o.Text,
+                                IsCorrect = o.IsCorrect,
                                 IsSelected = selectedIds.Contains(o.QuestionOptionId)
                             }).ToList()
                             : null
@@ -387,14 +389,14 @@ namespace GamificationPlatform.Controllers
                                challenge.CreatedByUserId == userId ||
                                User.IsInRole("Admin");
 
-            return Ok(new
+            return Ok(new QuizResultDTO
             {
-                challenge.ChallengeId,
+                ChallengeId = challenge.ChallengeId,
                 ChallengeTitle = challenge.Title,
                 ChallengeAttemptId = attempt.ChallengeAttemptId,
                 Score = score,
                 MaxScore = challenge.Questions.Sum(q => q.Points),
-                attempt.CompletedAt,
+                CompletedAt = attempt.CompletedAt,
                 TimeUsedSeconds = Math.Max(0, (int)Math.Round(
                     (attempt.CompletedAt.Value - attempt.StartedAt).TotalSeconds)),
                 ShowAnswers = showAnswers,

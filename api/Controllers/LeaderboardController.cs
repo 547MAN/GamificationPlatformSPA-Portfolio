@@ -1,4 +1,5 @@
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -70,7 +71,7 @@ namespace GamificationPlatform.Controllers
             int rank = 0;
             int? previousScore = null;
             TimeSpan? previousTime = null;
-            var entries = new List<object>();
+            var entries = new List<ChallengeLeaderboardEntryDTO>();
 
             foreach (var attempt in firstAttempts)
             {
@@ -80,14 +81,14 @@ namespace GamificationPlatform.Controllers
                     rank++;
                 }
 
-                entries.Add(new
+                entries.Add(new ChallengeLeaderboardEntryDTO
                 {
                     Rank = rank,
                     UserId = attempt.UserChallenge.UserId,
                     Username = attempt.UserChallenge.User.UserName ?? string.Empty,
-                    attempt.Score,
-                    attempt.StartedAt,
-                    attempt.CompletedAt,
+                    Score = attempt.Score,
+                    StartedAt = attempt.StartedAt,
+                    CompletedAt = attempt.CompletedAt,
                     TimeUsedSeconds = Math.Max(0, (int)Math.Round(timeUsed.TotalSeconds))
                 });
 
@@ -95,10 +96,10 @@ namespace GamificationPlatform.Controllers
                 previousTime = timeUsed;
             }
 
-            return Ok(new
+            return Ok(new ChallengeLeaderboardDTO
             {
-                challenge.ChallengeId,
-                challenge.Title,
+                ChallengeId = challenge.ChallengeId,
+                Title = challenge.Title,
                 MaxPoints = maxPoints,
                 Entries = entries
             });
@@ -146,7 +147,7 @@ namespace GamificationPlatform.Controllers
             double? previousPoints = null;
             int? previousCount = null;
             TimeSpan? previousTime = null;
-            var entries = new List<object>();
+            var entries = new List<TotalLeaderboardEntryDTO>();
 
             foreach (var entry in ranked)
             {
@@ -158,13 +159,13 @@ namespace GamificationPlatform.Controllers
                     rank++;
                 }
 
-                entries.Add(new
+                entries.Add(new TotalLeaderboardEntryDTO
                 {
                     Rank = rank,
-                    entry.UserId,
-                    entry.Username,
-                    entry.TotalPoints,
-                    entry.CoreChallengesCompleted,
+                    UserId = entry.UserId,
+                    Username = entry.Username,
+                    TotalPoints = entry.TotalPoints,
+                    CoreChallengesCompleted = entry.CoreChallengesCompleted,
                     TotalTimeSeconds = Math.Max(0, (int)Math.Round(entry.TotalTime.TotalSeconds))
                 });
 
@@ -173,7 +174,7 @@ namespace GamificationPlatform.Controllers
                 previousTime = entry.TotalTime;
             }
 
-            return Ok(new { Entries = entries });
+            return Ok(new TotalLeaderboardDTO { Entries = entries });
         }
     }
 }

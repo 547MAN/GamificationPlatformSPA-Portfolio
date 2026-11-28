@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using GamificationPlatform.Models;
 using GamificationPlatform.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -56,29 +57,29 @@ namespace GamificationPlatform.Controllers
             int maxPoints = achievements.Where(a => !a.IsGoal).Sum(a => a.Points);
             var milestone = CalculateMilestone(totalPoints, maxPoints);
 
-            return Ok(new
+            return Ok(new AchievementProgressDTO
             {
                 Username = User.Identity?.Name ?? "",
                 TotalPoints = totalPoints,
                 MaxPoints = maxPoints,
                 UnlockedCount = unlocked.Count,
                 TotalAchievements = achievements.Count,
-                milestone.MilestoneName,
-                milestone.MilestoneIcon,
-                milestone.MilestoneMessage,
-                milestone.CurrentMilestonePoints,
-                milestone.NextMilestonePoints,
-                milestone.ProgressPercent,
+                MilestoneName = milestone.MilestoneName,
+                MilestoneIcon = milestone.MilestoneIcon,
+                MilestoneMessage = milestone.MilestoneMessage,
+                CurrentMilestonePoints = milestone.CurrentMilestonePoints,
+                NextMilestonePoints = milestone.NextMilestonePoints,
+                ProgressPercent = milestone.ProgressPercent,
                 Achievements = achievements.Select(a =>
                 {
                     unlockedById.TryGetValue(a.AchievementId, out var userAchievement);
-                    return new
+                    return new AchievementStatusDTO
                     {
-                        a.AchievementId,
-                        a.Name,
-                        a.Description,
-                        a.Points,
-                        a.IsGoal,
+                        AchievementId = a.AchievementId,
+                        Name = a.Name,
+                        Description = a.Description,
+                        Points = a.Points,
+                        IsGoal = a.IsGoal,
                         IsUnlocked = userAchievement != null,
                         UnlockedAt = userAchievement?.UnlockedAt
                     };
@@ -224,10 +225,16 @@ namespace GamificationPlatform.Controllers
         private bool TryGetUserId(out int userId) =>
             int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
 
-        private static object ToAdminResponse(Achievement a) => new
+        private static AdminAchievementDTO ToAdminResponse(Achievement a) => new AdminAchievementDTO
         {
-            a.AchievementId, a.Name, a.Description, a.Points, a.Type,
-            a.RequirementValue, a.IsActive, a.IsGoal
+            AchievementId = a.AchievementId,
+            Name = a.Name,
+            Description = a.Description,
+            Points = a.Points,
+            Type = a.Type,
+            RequirementValue = a.RequirementValue,
+            IsActive = a.IsActive,
+            IsGoal = a.IsGoal
         };
 
         private static int GetCategoryOrder(Achievement achievement)

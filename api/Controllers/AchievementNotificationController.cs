@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GamificationPlatform.DAL;
+using GamificationPlatform.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,7 +36,7 @@ namespace GamificationPlatform.Controllers
             var notifications = await _achievementRepository
                 .GetUnseenUserAchievementsAsync(userId);
 
-            return Ok(notifications.Select(ua => new
+            return Ok(notifications.Select(ua => new AchievementNotificationDTO
             {
                 UserAchievementId = ua.UserAchievementId,
                 AchievementId = ua.AchievementId,
