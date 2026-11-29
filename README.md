@@ -164,7 +164,7 @@ The API follows the same layered structure as Subapp 1:
 - `Models` – the entity classes
 - `DAL` – the database context, the seeding, and the repositories. Controllers use injected repository interfaces, and the repositories use Entity Framework Core for asynchronous queries.
 - `Services` – `ImageService`, which validates and stores images, and `AchievementService`, which checks and awards achievements
-- `DTOs` – the data transfer objects that the API receives and returns. Entities are never sent directly to the client.
+- `DTOs` – the data transfer objects that the API receives and returns, instead of sending the entity classes directly to the client.
 - `Validation` – custom validation attributes
 - `Controllers` – the API endpoints:
   - `AuthController` – registration and login (`api/auth`)
@@ -202,7 +202,7 @@ When the API starts in the Development environment, the database is deleted, rec
 
 ## Validation, Error Handling and Logging
 
-Forms are validated in the client before they are sent, with messages next to the fields. The API validates all input again on the server, using data annotations on the DTOs and checks in the controllers. Server validation errors are returned as problem details, and the client shows their messages in the form.
+Forms are validated in the client before they are sent, with messages next to the fields. The API validates the input again on the server, using data annotations on the DTOs and checks in the controllers. Server validation errors are returned as problem details, and the client shows their messages in the form.
 
 The client shows a message when a request fails, for example when the API is not running, instead of crashing the page. Authorization is checked in the API, and the client hides or protects pages the user is not allowed to see.
 
@@ -220,7 +220,7 @@ Course examples, documentation, and external resources have been used as referen
 
 AI tools have been used as assistance for explanations, debugging, code suggestions, and refactoring during development.
 
-All code has been reviewed and adapted to the structure and requirements of this project.
+The code has been reviewed and adapted to the structure and requirements of this project.
 
 ---
 
