@@ -31,6 +31,39 @@ Password123!
 
 The users Freya, George, Hannah, Isaac, Julia and Kevin are also seeded as normal users with the same password.
 
+### Testing as a Guest
+
+Without logging in, the application can be used to test browsing, searching and filtering challenges, viewing challenge details, leaderboards and the Hall of Fame, and registering a new account.
+
+### Testing as a User
+
+The normal user accounts can be used to test functionality such as:
+
+- Logging in
+- Viewing published challenges
+- Taking quizzes
+- Viewing scores and previous attempts
+- Viewing leaderboards
+- Creating challenges
+- Managing their own challenges and questions
+- Publishing and unpublishing their own challenges
+- Choosing whether answers are shown after completion
+- Uploading and managing their own images
+- Earning achievements and viewing the Hall of Fame
+
+### Testing as an Administrator
+
+The administrator account can additionally be used to test:
+
+- Viewing all users
+- Viewing individual user details
+- Viewing users' challenge history and completed attempts
+- Viewing all questions
+- Managing challenges created by other users
+- Creating Core challenges and changing the type of their own challenges
+- Managing achievements
+- Managing the default images
+
 The database is seeded with challenges, questions, attempts, and other test data so that the main functionality can be tested immediately after starting the application.
 
 > The accounts above are dummy accounts created for development and testing only.
@@ -114,7 +147,7 @@ The application includes:
 - Challenge leaderboards and a total leaderboard
 - Achievements with notifications, and a Hall of Fame
 - Image uploads, and default images managed by administrators
-- Search and filtering of challenges
+- Grid and table views for challenges, with search and filtering
 - Featured challenges on the home page
 - Authorization on both the server and the client
 - Logging with Serilog
@@ -222,13 +255,25 @@ GitHub Actions builds the API in Release configuration, installs the npm depende
 
 ---
 
+## Code Structure
+
+The project is split into an ASP.NET Core Web API and a React client. The API separates responsibilities into controllers, DTOs, models, services, validation attributes, and DAL repositories.
+
+Quiz functionality and leaderboard functionality are separated into their own controllers to keep the challenge management code more modular and easier to maintain.
+
+The client is organised by feature, and HTTP requests are kept in a separate service layer instead of being placed directly inside the React components.
+
+Comments in the source code are written in English.
+
+---
+
 ## External Code and Inspiration
 
 The project was developed as part of the ITPE3200 Web Applications course.
 
 Course examples, documentation, and external resources have been used as references and inspiration during development.
 
-AI tools have been used as assistance for explanations, debugging, code suggestions, and refactoring during development.
+AI tools have been used as assistance for explanations, debugging, and code suggestions during development.
 
 The code has been reviewed and adapted to the structure and requirements of this project.
 
@@ -238,4 +283,4 @@ The code has been reviewed and adapted to the structure and requirements of this
 
 This is the final exam version of Subapp 2.
 
-The application has the same functionality as Subapp 1, built as a single-page application with a separate Web API.
+The application covers the platform's full functionality: creating and managing challenges and questions, completing quizzes, scoring, attempt history, leaderboards, achievements, the Hall of Fame, and image management. Authentication and roles use ASP.NET Core Identity with JWT tokens.
