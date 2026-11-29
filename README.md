@@ -31,38 +31,7 @@ Password123!
 
 The users Freya, George, Hannah, Isaac, Julia and Kevin are also seeded as normal users with the same password.
 
-### Testing as a Guest
-
-Without logging in, the application can be used to test browsing, searching and filtering challenges, viewing challenge details, leaderboards and the Hall of Fame, and registering a new account.
-
-### Testing as a User
-
-The normal user accounts can be used to test functionality such as:
-
-- Logging in
-- Viewing published challenges
-- Taking quizzes
-- Viewing scores and previous attempts
-- Viewing leaderboards
-- Creating challenges
-- Managing their own challenges and questions
-- Publishing and unpublishing their own challenges
-- Choosing whether answers are shown after completion
-- Uploading and managing their own images
-- Earning achievements and viewing the Hall of Fame
-
-### Testing as an Administrator
-
-The administrator account can additionally be used to test:
-
-- Viewing all users
-- Viewing individual user details
-- Viewing users' challenge history and completed attempts
-- Viewing all questions
-- Managing challenges created by other users
-- Creating Core challenges and changing the type of their own challenges
-- Managing achievements
-- Managing the default images
+The `admin` and `Alice` accounts are the most useful for testing administration and the normal user experience. See [User Roles](#user-roles) for what each role can do.
 
 The database is seeded with challenges, questions, attempts, and other test data so that the main functionality can be tested immediately after starting the application.
 
@@ -157,44 +126,39 @@ The application includes:
 
 ## User Roles
 
-The application has two user roles, User and Administrator. Visitors who are not logged in can also use the public parts of the application.
+The application has two user roles, User and Administrator. Visitors who are not logged in can also use the public parts of the application. Each role can do what the role before it can, plus the following.
 
 ### Guest
 
 A visitor who is not logged in can:
 
 - Browse, search and filter published challenges
-- View challenge details, leaderboards and the Hall of Fame
-- View other users' achievements through the Hall of Fame
+- View challenge details, leaderboards and the Hall of Fame, including other users' achievements
 - Read the About page
-- Register and log in
+- Register a new account and log in
 
 ### User
 
-A normal user can:
+In addition, a logged-in user can:
 
-- Register and log in
-- View published challenges
-- Complete published challenges
-- View their previous attempts
-- View leaderboards and the Hall of Fame
-- Create their own challenges
-- Add and manage questions in their challenges
-- Edit and delete their own challenges
+- Take quizzes and view their scores and previous attempts
+- Create, edit and delete their own challenges and questions
 - Publish and unpublish their own challenges
+- Choose whether answers are shown after completion
 - Upload and manage their own images
 - Earn achievements
 
 ### Administrator
 
-An administrator has additional access and can:
+In addition, an administrator can:
 
-- View all users and their details
-- View users' challenge history and completed attempts
+- View all users, their details, challenge history and completed attempts
 - View all questions
 - Manage challenges created by other users
-- Create Core challenges
+- Create Core challenges and change the type of their own challenges
 - Manage achievements and default images
+
+Administrators do not earn achievements or appear on the leaderboards or in the Hall of Fame.
 
 ---
 
