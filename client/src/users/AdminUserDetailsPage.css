@@ -43,17 +43,6 @@
 
 .admin-user-details .my-challenges-actions .btn {
   white-space: nowrap;
-  text-decoration: none;
-}
-
-.admin-user-details .btn-outline-warning {
-  --bs-btn-color: #ffc107;
-  --bs-btn-border-color: #ffc107;
-}
-
-.admin-user-details .my-challenges-actions .btn-outline-warning {
-  color: #ffc107;
-  border-color: #ffc107;
 }
 
 .admin-user-details .btn-outline-success {
