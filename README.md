@@ -124,7 +124,17 @@ The application includes:
 
 ## User Roles
 
-The application supports two user roles.
+The application has two user roles, User and Administrator. Visitors who are not logged in can also use the public parts of the application.
+
+### Guest
+
+A visitor who is not logged in can:
+
+- Browse, search and filter published challenges
+- View challenge details, leaderboards and the Hall of Fame
+- View other users' achievements through the Hall of Fame
+- Read the About page
+- Register and log in
 
 ### User
 
