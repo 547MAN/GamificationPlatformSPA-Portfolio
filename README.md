@@ -6,7 +6,7 @@ Gamification Platform is a web application developed as part of the ITPE3200 Web
 
 The purpose of the application is to turn course content into interactive challenges and quizzes. Users can create challenges, test their knowledge, receive scores, view previous attempts, earn achievements, and compare results through leaderboards.
 
-This is Subapp 2 of the exam project: a React single-page application (SPA) in `client/` that communicates with an ASP.NET Core Web API in `api/`. Subapp 1 (`GamificationPlatform`) is the same platform built as a server-rendered ASP.NET Core MVC application. The two subapps use separate SQLite databases.
+This is Subapp 2 of the exam project: a React single-page application (SPA) in `client/` that communicates with an ASP.NET Core Web API in `api/`. Subapp 1 is the same platform built as a server-rendered ASP.NET Core MVC application. The two subapps use separate SQLite databases.
 
 ---
 
