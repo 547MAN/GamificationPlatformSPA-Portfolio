@@ -14,15 +14,14 @@ This is a portfolio copy of the team project for ITPE3200 Web Applications (2026
 
 ### My contributions (547MAN)
 
-My work included both frontend and backend development, including:
+My primary responsibility was **error handling, logging, validation, and API integration** in the SPA.
 
-- React authentication and registration flows, protected routes, and user feedback.
-- Challenge, question, and image management workflows, including authorization and validation.
-- Accessible form error handling and consistent user experience across the SPA.
-- Achievement notifications, development startup configuration, and API logging.
-- Build verification and HTTP smoke checks for key workflows.
+- Improved input validation and error feedback in React forms and the ASP.NET Core Web API.
+- Contributed to structured logging with Serilog and consistent API error handling.
+- Worked on frontend and API integration, including handling failed requests.
+- Contributed to project documentation covering workflows, validation, error handling, and testing.
 
-The commit history shows the individual contributions of all three team members.
+The platform's features were developed collaboratively by the team. Individual contributions are reflected in the commit history.
 
 > **Development demo only:** Demo accounts are intentionally seeded for local testing. The Development environment resets and reseeds the SQLite database on startup. Never reuse these demo credentials in a deployed system.
 
