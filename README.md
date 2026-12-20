@@ -1,4 +1,30 @@
-# Gamification Platform for Course Learning
+# Gamification Platform SPA
+
+A full-stack learning platform that turns course content into interactive quizzes and challenges. Built with **React 19**, **TypeScript**, **ASP.NET Core Web API**, **Entity Framework Core**, and **SQLite**, it includes role-based authentication, quiz authoring and scoring, achievements, leaderboards, and a Hall of Fame.
+
+## About this project
+
+This is a portfolio copy of the team project for ITPE3200 Web Applications (2026H), Subapp 2, shared with the group's permission. It preserves the original `main` branch commit history and contributor attribution. The original team repository remains private.
+
+### Team
+
+- [547MAN](https://github.com/547MAN)
+- [Freyrterje](https://github.com/Freyrterje)
+- [Kenihski](https://github.com/Kenihski)
+
+### My contributions (547MAN)
+
+My work included both frontend and backend development, including:
+
+- React authentication and registration flows, protected routes, and user feedback.
+- Challenge, question, and image management workflows, including authorization and validation.
+- Accessible form error handling and consistent user experience across the SPA.
+- Achievement notifications, development startup configuration, and API logging.
+- Build verification and HTTP smoke checks for key workflows.
+
+The commit history shows the individual contributions of all three team members.
+
+> **Development demo only:** Demo accounts are intentionally seeded for local testing. The Development environment resets and reseeds the SQLite database on startup. Never reuse these demo credentials in a deployed system.
 
 ## ITPE3200 Web Applications – Exam Project 2026H, Subapp 2
 
