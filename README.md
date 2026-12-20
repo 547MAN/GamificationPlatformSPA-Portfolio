@@ -6,6 +6,8 @@ A full-stack learning platform that turns course content into interactive quizze
 
 This is a portfolio copy of the team project for ITPE3200 Web Applications (2026H), Subapp 2, shared with the group's permission. It preserves the original `main` branch commit history and contributor attribution. The original team repository remains private.
 
+**Project grade: A** — awarded to the team for the ITPE3200 Web Applications exam project.
+
 ### Team
 
 - [547MAN](https://github.com/547MAN)
